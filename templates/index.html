@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mustaqbil, AI Scholarship Guide for Pakistani Students</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Mustaqbil</h1>
+    <p class="tagline">Your future, planned. A scholarship guide for Pakistani students, built from real, verified research.</p>
+    <p class="sub">24 scholarships and fellowships, each with a real deadline, real eligibility rules and real funding. Nothing here was invented. If a deadline is not published yet, the entry says so.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="card" id="chat-section">
+  <h2>1. Find scholarships for you</h2>
+  <p>Answer four short questions. Mustaqbil matches you against the database, ranks every fit with a documented score, reads the real fellowship documents to explain your plan, and builds a dated 4-week application plan for you.</p>
+  <div class="chat" id="chat"></div>
+  <div class="chat-controls" id="chat-controls"></div>
+  <div class="chat-actions">
+    <button class="btn ghost" id="restart-chat" type="button">Start over</button>
+  </div>
+  <div id="chat-results"></div>
+</section>
+
+<section class="card" id="ask-section">
+  <h2>2. Ask Mustaqbil a question</h2>
+  <p>Ask about a deadline, an eligibility rule, funding or a document. The answer comes only from the fellowship documents, and every answer shows its sources.</p>
+  <form class="form ask-form" id="ask-form">
+    <label>Your question
+      <input type="text" id="ask-input" placeholder="e.g. What is the deadline for ETH Zurich?" required>
+    </label>
+    <button class="btn" type="submit">Ask</button>
+  </form>
+  <div id="ask-results"></div>
+</section>
+
+<section class="card" id="tracker-section">
+  <h2>3. Deadline tracker</h2>
+  <p>Every scholarship sorted by deadline, soonest first. Days left are counted from today.</p>
+  <table class="table">
+    <thead>
+      <tr><th>Scholarship</th><th>Country</th><th>Deadline</th><th>Days left</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+    {% for row in tracker %}
+      {% set e = row.entry %}
+      <tr>
+        <td><a href="/scholarship/{{ e.id }}">{{ e.name }}</a><br><span class="muted">{{ e.type }}</span></td>
+        <td>{{ e.country }}</td>
+        <td>{{ e.deadline_display }}</td>
+        <td>
+          {% if row.days_left is none %}No fixed date
+          {% elif row.days_left < 0 %}{{ -row.days_left }} days ago
+          {% elif row.days_left == 0 %}Today
+          {% else %}{{ row.days_left }} days{% endif %}
+        </td>
+        <td><span class="badge {{ e.status }}">{{ e.status.replace('_', ' ') }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card" id="checker-section">
+  <h2>4. Eligibility checker</h2>
+  <p>Enter your degree, field and CGPA to see which scholarships you qualify for and which you do not, with the reason for each one.</p>
+  <form class="form" id="checker-form">
+    <label>Degree level
+      <select name="degree" id="check-degree" required>
+        <option value="">Choose</option>
+        {% for key, label in degrees.items() %}
+        <option value="{{ key }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Field
+      <select name="field" id="check-field" required>
+        <option value="">Choose</option>
+        {% for key, label in fields.items() %}
+        <option value="{{ key }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>CGPA (out of 4.0)
+      <input type="number" id="check-cgpa" name="cgpa" min="0" max="4" step="0.01" placeholder="e.g. 3.81">
+    </label>
+    <button class="btn" type="submit">Check my eligibility</button>
+  </form>
+  <div id="checker-results"></div>
+</section>
+
+<section class="card note">
+  <h2>How Mustaqbil works</h2>
+  <p><strong>Step 1, profile:</strong> you answer four questions about your degree, field, CGPA and preferred countries.</p>
+  <p><strong>Step 2, matching:</strong> every scholarship is checked against the published rules. One failed rule removes it, and the reason is shown.</p>
+  <p><strong>Step 3, ranking:</strong> each fit gets a score out of 100. Eligibility is 40 points, field match is 25, deadline urgency is 25, country preference is 10. The soonest deadline breaks ties.</p>
+  <p><strong>Step 4, retrieval:</strong> Mustaqbil searches the real fellowship documents for passages about your best matches, using TF-IDF ranking, and shows the source file for each passage.</p>
+  <p><strong>Step 5, explanation:</strong> a small local model (Qwen2.5-0.5B-Instruct, running on this machine with no API key) writes your personalised plan from the retrieved passages. If the model cannot run, the app shows an extractive summary instead and labels it clearly.</p>
+  <p><strong>Step 6, plan:</strong> a dated 4-week plan is built from the real deadlines, with a document checklist for each scholarship.</p>
+  <p>Mustaqbil is a guide, not an application service. It reads a database of 24 scholarships built from one student's verified research in December 2026. Deadlines change, so always confirm the date on the official programme page before you apply. This app does not apply for you and does not store your profile.</p>
+  <p>Built by Malahil Ghauri, BS Artificial Intelligence, The Islamia University of Bahawalpur, Pakistan.</p>
+</section>
+
+</main>
+
+<script>
+const DEGREES = {{ degrees | tojson }};
+const FIELDS = {{ fields | tojson }};
+const COUNTRIES = {{ countries | tojson }};
+
+const chatEl = document.getElementById('chat');
+const controlsEl = document.getElementById('chat-controls');
+const resultsEl = document.getElementById('chat-results');
+let profile = { degree: '', field: '', cgpa: null, countries: [] };
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function addMsg(text, who) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.textContent = text;
+  chatEl.appendChild(div);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+
+function clearControls() { controlsEl.innerHTML = ''; }
+
+function chipButtons(options, onPick) {
+  clearControls();
+  options.forEach(function (opt) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn chip';
+    b.textContent = opt.label;
+    b.onclick = function () { onPick(opt.value, opt.label); };
+    controlsEl.appendChild(b);
+  });
+}
+
+function askDegree() {
+  addMsg('Assalam o Alaikum. I am Mustaqbil, your scholarship guide. Tell me a little about yourself and I will find scholarships that fit you. First, what is your degree level?', 'bot');
+  chipButtons(Object.keys(DEGREES).map(function (k) { return { value: k, label: DEGREES[k] }; }), function (v, label) {
+    profile.degree = v;
+    addMsg(label, 'user');
+    askField();
+  });
+}
+
+function askField() {
+  addMsg('Good. What is your field of study?', 'bot');
+  chipButtons(Object.keys(FIELDS).map(function (k) { return { value: k, label: FIELDS[k] }; }), function (v, label) {
+    profile.field = v;
+    addMsg(label, 'user');
+    askCgpa();
+  });
+}
+
+function askCgpa() {
+  addMsg('What is your CGPA out of 4.0? If you do not know it, choose Skip.', 'bot');
+  clearControls();
+  const input = document.createElement('input');
+  input.type = 'number'; input.min = '0'; input.max = '4'; input.step = '0.01';
+  input.placeholder = 'e.g. 3.81'; input.className = 'chat-input';
+  const go = document.createElement('button');
+  go.type = 'button'; go.className = 'btn'; go.textContent = 'Continue';
+  go.onclick = function () {
+    const val = parseFloat(input.value);
+    if (input.value === '' || isNaN(val) || val < 0 || val > 4) {
+      addMsg('Please enter a CGPA between 0 and 4, or choose Skip.', 'bot');
+      return;
+    }
+    profile.cgpa = val;
+    addMsg('CGPA ' + val.toFixed(2), 'user');
+    askCountries();
+  };
+  const skip = document.createElement('button');
+  skip.type = 'button'; skip.className = 'btn ghost'; skip.textContent = 'Skip';
+  skip.onclick = function () {
+    profile.cgpa = null;
+    addMsg('Skip', 'user');
+    askCountries();
+  };
+  controlsEl.appendChild(input); controlsEl.appendChild(go); controlsEl.appendChild(skip);
+}
+
+function askCountries() {
+  addMsg('Last question: which countries would you like to go to? Tap to select, then press Show my plan. You can also choose Anywhere.', 'bot');
+  clearControls();
+  const picked = new Set();
+  const wrap = document.createElement('div');
+  wrap.className = 'country-picks';
+  ['Anywhere'].concat(COUNTRIES).forEach(function (c) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn chip toggle';
+    b.textContent = c;
+    b.onclick = function () {
+      if (c === 'Anywhere') { picked.clear(); picked.add('Anywhere'); }
+      else { picked.delete('Anywhere'); if (picked.has(c)) { picked.delete(c); } else { picked.add(c); } }
+      wrap.querySelectorAll('button').forEach(function (x) {
+        x.classList.toggle('on', picked.has(x.textContent));
+      });
+    };
+    wrap.appendChild(b);
+  });
+  controlsEl.appendChild(wrap);
+  const go = document.createElement('button');
+  go.type = 'button'; go.className = 'btn'; go.textContent = 'Show my plan';
+  go.onclick = function () {
+    profile.countries = picked.has('Anywhere') || picked.size === 0 ? [] : Array.from(picked);
+    addMsg(profile.countries.length ? 'Preferred countries: ' + profile.countries.join(', ') : 'Anywhere', 'user');
+    showMatches();
+  };
+  controlsEl.appendChild(go);
+}
+
+function daysText(r) {
+  if (r.days_left === null) { return 'No fixed date'; }
+  if (r.days_left < 0) { return 'Deadline passed'; }
+  if (r.days_left === 0) { return 'Due today'; }
+  return r.days_left + ' days left';
+}
+
+function cardHtml(r) {
+  let html = '<div class="result-card"><div class="result-head"><a href="/scholarship/' + r.id + '">' + esc(r.name) + '</a>'
+    + '<span class="badge match">Fit score ' + r.fit_score + '/100</span></div>'
+    + '<p class="muted">' + esc(r.country) + ' | ' + esc(r.type) + ' | ' + esc(r.deadline_display) + ' | ' + daysText(r) + '</p>'
+    + '<p><strong>Funding:</strong> ' + esc(r.funding) + '</p>';
+  if (r.fit_breakdown) {
+    html += '<p class="muted">Score: eligibility ' + r.fit_breakdown.eligibility + ' + field ' + r.fit_breakdown.field
+      + ' + deadline ' + r.fit_breakdown.deadline + ' + country ' + r.fit_breakdown.country + '</p>';
+  }
+  if (r.reasons && r.reasons.length) {
+    html += '<p><strong>Why it fits:</strong></p><ul>' + r.reasons.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  }
+  if (r.extra_steps && r.extra_steps.length) {
+    html += '<p class="warn"><strong>Extra step:</strong> ' + esc(r.extra_steps.join('; ')) + '</p>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function sourcesHtml(sources) {
+  if (!sources || !sources.length) { return ''; }
+  let html = '<p><strong>Sources in the fellowship documents:</strong></p><ul class="sources">';
+  sources.forEach(function (s) {
+    html += '<li><strong>' + esc(s.file) + '</strong> (' + esc(s.heading || 'no heading') + '): ' + esc(s.text) + '</li>';
+  });
+  return html + '</ul>';
+}
+
+function planHtml(plan) {
+  let html = '<h3>Your 4-week plan (' + plan.today + ' to ' + plan.end + ')</h3>';
+  plan.weeks.forEach(function (w) {
+    html += '<h4>Week ' + w.week + ': ' + w.start + ' to ' + w.end + '</h4>';
+    if (!w.tasks.length) { html += '<p class="muted">No dated task this week.</p>'; return; }
+    html += '<ul>';
+    w.tasks.forEach(function (t) {
+      html += '<li><strong>' + t.date + ':</strong> ' + esc(t.task) + ' <span class="muted">(' + esc(t.scholarship) + ')</span>'
+        + (t.note ? '<br><span class="muted">' + esc(t.note) + '</span>' : '') + '</li>';
+    });
+    html += '</ul>';
+  });
+  if (plan.later && plan.later.length) {
+    html += '<h4>Later</h4><ul>';
+    plan.later.forEach(function (t) {
+      html += '<li><strong>' + t.date + ':</strong> ' + esc(t.task) + ' <span class="muted">(' + esc(t.scholarship) + ')</span></li>';
+    });
+    html += '</ul>';
+  }
+  return html;
+}
+
+function checklistsHtml(checklists) {
+  let html = '<h3>Document checklists</h3>';
+  checklists.forEach(function (c) {
+    html += '<h4>' + esc(c.scholarship) + ' <span class="muted">(' + esc(c.deadline) + ')</span></h4><ul>';
+    c.items.forEach(function (it) { html += '<li>' + esc(it.item) + '</li>'; });
+    html += '</ul>';
+  });
+  return html;
+}
+
+function showMatches() {
+  clearControls();
+  addMsg('Let me check the database, rank your fits, read the documents and build your plan...', 'bot');
+  fetch('/api/match', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(profile)
+  }).then(function (resp) { return resp.json(); }).then(function (data) {
+    if (data.error) { addMsg(data.error, 'bot'); return; }
+    let html = '';
+    if (data.ranked.length) {
+      addMsg('I found ' + data.ranked.length + ' scholarships that fit your profile, ranked by fit score.', 'bot');
+      html += '<h3>Your ranked matches</h3>' + data.ranked.map(cardHtml).join('');
+    } else {
+      addMsg('No open scholarship fits every rule for this profile. Here is what is coming soon, and what did not fit.', 'bot');
+    }
+    if (data.explanation) {
+      const methodLabel = data.explanation.method === 'model'
+        ? 'Written by ' + data.explanation.model + ', running locally on this machine, from the retrieved passages below.'
+        : 'Extractive summary from the retrieved passages below. No model call was made.';
+      html += '<h3>Your personalised explanation</h3><div class="explain-box"><p>' + esc(data.explanation.text) + '</p>'
+        + '<p class="muted">' + esc(methodLabel) + '</p>' + sourcesHtml(data.explanation.sources) + '</div>';
+    }
+    if (data.plan) { html += planHtml(data.plan); }
+    if (data.checklists) { html += checklistsHtml(data.checklists); }
+    if (data.not_yet_open.length) {
+      html += '<h3>Not open yet, but a fit</h3>';
+      data.not_yet_open.forEach(function (r) {
+        html += '<div class="result-card"><div class="result-head"><a href="/scholarship/' + r.id + '">' + esc(r.name) + '</a>'
+          + '<span class="badge soon">Not open yet</span></div><p class="muted">' + esc(r.deadline_display) + '</p></div>';
+      });
+    }
+    if (data.not_eligible.length) {
+      html += '<h3>Not a fit for this profile</h3>';
+      data.not_eligible.forEach(function (r) {
+        html += '<div class="result-card"><div class="result-head"><a href="/scholarship/' + r.id + '">' + esc(r.name) + '</a>'
+          + '<span class="badge no">Not a fit</span></div><ul>' + r.problems.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+      });
+    }
+    resultsEl.innerHTML = html;
+    resultsEl.scrollIntoView({ behavior: 'smooth' });
+  }).catch(function () {
+    addMsg('Something went wrong while checking. Please try again.', 'bot');
+  });
+}
+
+document.getElementById('restart-chat').onclick = function () {
+  chatEl.innerHTML = '';
+  resultsEl.innerHTML = '';
+  profile = { degree: '', field: '', cgpa: null, countries: [] };
+  askDegree();
+};
+
+document.getElementById('ask-form').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  const q = document.getElementById('ask-input').value.trim();
+  if (!q) { return; }
+  const box = document.getElementById('ask-results');
+  box.innerHTML = '<p>Searching the fellowship documents...</p>';
+  fetch('/api/ask', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question: q })
+  }).then(function (resp) { return resp.json(); }).then(function (data) {
+    if (data.error) { box.innerHTML = '<p>' + esc(data.error) + '</p>'; return; }
+    const methodLabel = data.method === 'model'
+      ? 'Written by ' + data.model + ', running locally, from the retrieved passages below.'
+      : data.method === 'extractive'
+        ? 'Extractive summary from the retrieved passages below. No model call was made.'
+        : 'No matching passage was found in the documents.';
+    box.innerHTML = '<div class="explain-box"><p>' + esc(data.text) + '</p><p class="muted">' + esc(methodLabel) + '</p>'
+      + sourcesHtml(data.sources) + '</div>';
+  }).catch(function () {
+    box.innerHTML = '<p>Something went wrong. Please try again.</p>';
+  });
+});
+
+document.getElementById('checker-form').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  const degree = document.getElementById('check-degree').value;
+  const field = document.getElementById('check-field').value;
+  const cgpaVal = document.getElementById('check-cgpa').value;
+  const cgpa = cgpaVal === '' ? null : parseFloat(cgpaVal);
+  const box = document.getElementById('checker-results');
+  box.innerHTML = '<p>Checking...</p>';
+  fetch('/api/eligibility', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ degree: degree, field: field, cgpa: cgpa })
+  }).then(function (resp) { return resp.json(); }).then(function (data) {
+    if (data.error) { box.innerHTML = '<p>' + esc(data.error) + '</p>'; return; }
+    let html = '<table class="table"><thead><tr><th>Scholarship</th><th>Deadline</th><th>Result</th><th>Reason</th></tr></thead><tbody>';
+    data.rows.forEach(function (r) {
+      const cls = r.state.replace(/ /g, '-');
+      html += '<tr><td><a href="/scholarship/' + r.id + '">' + esc(r.name) + '</a></td><td>' + esc(r.deadline_display) + '</td>'
+        + '<td><span class="badge ' + cls + '">' + esc(r.state) + '</span></td><td>' + esc(r.detail) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    box.innerHTML = html;
+  }).catch(function () {
+    box.innerHTML = '<p>Something went wrong while checking. Please try again.</p>';
+  });
+});
+
+askDegree();
+</script>
+</body>
+</html>

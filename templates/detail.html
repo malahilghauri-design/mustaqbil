@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ entry.name }} | Mustaqbil</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top slim">
+  <div class="wrap">
+    <p><a href="/" class="back">Back to Mustaqbil</a></p>
+    <h1>{{ entry.name }}</h1>
+    <p class="tagline">{{ entry.organizer }} | {{ entry.country }} | {{ entry.type }}</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <p><span class="badge {{ entry.status }}">{{ entry.status.replace('_', ' ') }}</span></p>
+    <dl class="facts">
+      <dt>Deadline</dt><dd>{{ entry.deadline_display }}</dd>
+      <dt>Funding</dt><dd>{{ entry.funding }}</dd>
+      <dt>Who can apply</dt><dd>{{ entry.eligibility }}</dd>
+      <dt>What you need</dt><dd>{{ entry.requirements }}</dd>
+    </dl>
+    <p>{{ entry.note }}</p>
+    {% if checks.items %}
+    <p><strong>Document checklist</strong> (deadline: {{ checks.deadline }}):</p>
+    <ul>
+      {% for it in checks['items'] %}<li>{{ it.item }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if entry.extra_steps %}
+    <p><strong>Extra steps to remember:</strong></p>
+    <ul>
+      {% for s in entry.extra_steps %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if entry.link %}
+    <p><a class="btn" href="{{ entry.link }}" target="_blank" rel="noopener">Open the official page</a></p>
+    {% else %}
+    <p class="muted">No official link was recorded in the research files for this entry. Search the programme name on the official site of the organiser.</p>
+    {% endif %}
+    <p class="muted">Always confirm the deadline and the rules on the official page before you apply. Deadlines change.</p>
+  </section>
+</main>
+</body>
+</html>
