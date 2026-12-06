@@ -1,0 +1,84 @@
+{
+  "top_1_correct": 2,
+  "top_3_hits": 3,
+  "total": 3,
+  "top_1_accuracy": 0.67,
+  "top_3_hit_rate": 1.0,
+  "results": [
+    {
+      "name": "Malahil, BS Artificial Intelligence, CGPA 3.81, no country preference",
+      "expected_top_1": "eth-ssrf",
+      "expected_top_3": [
+        "eth-ssrf",
+        "tedx",
+        "aim"
+      ],
+      "ranked_top_5": [
+        "eth-ssrf",
+        "aim",
+        "tedx",
+        "mozilla",
+        "krafton"
+      ],
+      "fit_scores": [
+        97,
+        97,
+        92,
+        92,
+        88
+      ],
+      "top_1_correct": true,
+      "top_3_hit": true
+    },
+    {
+      "name": "BS Computer Science, CGPA 3.20, prefers Japan",
+      "expected_top_1": "mozilla",
+      "expected_top_3": [
+        "mozilla",
+        "hec-usep",
+        "riken"
+      ],
+      "ranked_top_5": [
+        "mozilla",
+        "hec-usep",
+        "eth-ssrf",
+        "aim",
+        "tedx"
+      ],
+      "fit_scores": [
+        92,
+        88,
+        87,
+        87,
+        82
+      ],
+      "top_1_correct": true,
+      "top_3_hit": true
+    },
+    {
+      "name": "Master, Physics, CGPA 3.90, prefers Switzerland",
+      "expected_top_1": "cern-openlab",
+      "expected_top_3": [
+        "cern-openlab",
+        "cern-summer",
+        "swiss-gov"
+      ],
+      "ranked_top_5": [
+        "mozilla",
+        "cern-openlab",
+        "cern-summer",
+        "tedx",
+        "krafton"
+      ],
+      "fit_scores": [
+        92,
+        87,
+        87,
+        82,
+        78
+      ],
+      "top_1_correct": false,
+      "top_3_hit": true
+    }
+  ]
+}

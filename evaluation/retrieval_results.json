@@ -1,0 +1,228 @@
+{
+  "metric": "precision@3",
+  "hits": 10,
+  "total": 10,
+  "precision": 1.0,
+  "results": [
+    {
+      "query": "What is the deadline for the ETH Zurich summer research fellowship?",
+      "expected": [
+        "eth-ssrf"
+      ],
+      "retrieved": [
+        "eth-ssrf",
+        "eth-ssrf",
+        "eth-ssrf"
+      ],
+      "scores": [
+        0.667,
+        0.627,
+        0.351
+      ],
+      "sources": [
+        "eth-ssrf.md",
+        "scholarships-overview.md",
+        "eth-ssrf.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "How much funding does the KRAFTON AI Fellowship give?",
+      "expected": [
+        "krafton"
+      ],
+      "retrieved": [
+        "krafton",
+        "krafton",
+        "krafton"
+      ],
+      "scores": [
+        0.635,
+        0.635,
+        0.341
+      ],
+      "sources": [
+        "krafton-ai-fellowship.md",
+        "scholarships-overview.md",
+        "krafton-ai-fellowship.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "What is the CGPA requirement for the KAUST visiting student programme?",
+      "expected": [
+        "kaust"
+      ],
+      "retrieved": [
+        "kaust",
+        "kaust",
+        "kaust"
+      ],
+      "scores": [
+        0.398,
+        0.398,
+        0.188
+      ],
+      "sources": [
+        "kaust-vsrp.md",
+        "scholarships-overview.md",
+        "kaust-vsrp.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "Does the CERN summer student programme need a reference letter?",
+      "expected": [
+        "cern-summer"
+      ],
+      "retrieved": [
+        "cern-summer",
+        "cern-summer",
+        "cern-summer"
+      ],
+      "scores": [
+        0.553,
+        0.553,
+        0.539
+      ],
+      "sources": [
+        "cern-summer-student.md",
+        "scholarships-overview.md",
+        "cern-summer-student.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "What is the deadline for the HEC undergraduate semester exchange programme?",
+      "expected": [
+        "hec-usep"
+      ],
+      "retrieved": [
+        "hec-usep",
+        "hec-usep",
+        "hec-usep"
+      ],
+      "scores": [
+        0.687,
+        0.378,
+        0.309
+      ],
+      "sources": [
+        "scholarships-overview.md",
+        "scholarships-overview.md",
+        "scholarships-overview.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "What is the deadline for the Mozilla fellowship letter of intent?",
+      "expected": [
+        "mozilla"
+      ],
+      "retrieved": [
+        "mozilla",
+        "mozilla",
+        "mozilla"
+      ],
+      "scores": [
+        0.437,
+        0.437,
+        0.323
+      ],
+      "sources": [
+        "mozilla-fellowship.md",
+        "scholarships-overview.md",
+        "mozilla-fellowship.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "How much money does the Wells Mountain scholarship pay per year?",
+      "expected": [
+        "wells-mountain"
+      ],
+      "retrieved": [
+        "wells-mountain",
+        "wells-mountain",
+        "wells-mountain"
+      ],
+      "scores": [
+        0.404,
+        0.404,
+        0.378
+      ],
+      "sources": [
+        "scholarships-overview.md",
+        "wells-mountain.md",
+        "scholarships-overview.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "What English test score is needed to apply to KAUST?",
+      "expected": [
+        "kaust"
+      ],
+      "retrieved": [
+        "kaust",
+        "kaust",
+        "kaust"
+      ],
+      "scores": [
+        0.365,
+        0.365,
+        0.352
+      ],
+      "sources": [
+        "kaust-vsrp.md",
+        "scholarships-overview.md",
+        "kaust-vsrp.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "When is the deadline for the RIKEN CBS summer program?",
+      "expected": [
+        "riken"
+      ],
+      "retrieved": [
+        "riken",
+        "riken",
+        "riken"
+      ],
+      "scores": [
+        0.587,
+        0.587,
+        0.405
+      ],
+      "sources": [
+        "riken-cbs-summer-program.md",
+        "scholarships-overview.md",
+        "riken-cbs-summer-program.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "What is the stipend for the Caltech SURF programme?",
+      "expected": [
+        "caltech-surf"
+      ],
+      "retrieved": [
+        "caltech-surf",
+        "caltech-surf",
+        "caltech-surf"
+      ],
+      "scores": [
+        0.602,
+        0.175,
+        0.172
+      ],
+      "sources": [
+        "scholarships-overview.md",
+        "scholarships-overview.md",
+        "scholarships-overview.md"
+      ],
+      "hit": true
+    }
+  ]
+}
