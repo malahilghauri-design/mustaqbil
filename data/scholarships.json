@@ -30,7 +30,8 @@
         "CV in Europass format",
         "Official English transcript from IUB",
         "Motivation letter, maximum 1 page"
-      ]
+      ],
+      "source": "Official ETH page and SiROP application, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -66,7 +67,8 @@
         "Reference letter",
         "Enrolment certificate",
         "Transcripts in English or French"
-      ]
+      ],
+      "source": "Official CERN openlab page, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -102,7 +104,8 @@
         "Reference letter",
         "Enrolment certificate",
         "Transcripts"
-      ]
+      ],
+      "source": "Official CERN careers page, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -135,7 +138,8 @@
         "Research proposal written by you",
         "Unofficial transcript",
         "Two confidential letters of recommendation"
-      ]
+      ],
+      "source": "Official Caltech SFP page, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -155,7 +159,7 @@
       ],
       "funding": "About USD 1,500 for a small project to USD 3,000 for a large project, for Pakistan",
       "id": "gsoc",
-      "link": "",
+      "link": "https://summerofcode.withgoogle.com/",
       "min_cgpa": null,
       "name": "Google Summer of Code 2027",
       "note": "Remote open-source coding project of 12 weeks or more with a mentor organisation. Remote, so it can be combined with an in-person fellowship.",
@@ -166,7 +170,8 @@
       "type": "Remote open-source internship",
       "documents": [
         "Project proposal, your own original work"
-      ]
+      ],
+      "source": "Official Google Summer of Code site, checked 8 Dec 2026. 2027 dates UNVERIFIED (2026 pattern only)."
     },
     {
       "blocks": [],
@@ -199,7 +204,8 @@
         "Initial application with essays written by you",
         "Real contributions to a project during the contribution period",
         "Final application with a week-by-week timeline"
-      ]
+      ],
+      "source": "Official Outreachy site, checked 8 Dec 2026. May 2027 opening date UNVERIFIED."
     },
     {
       "blocks": [],
@@ -234,7 +240,8 @@
         "General pre-application with background and short written responses",
         "Two references",
         "At least one stream-specific application"
-      ]
+      ],
+      "source": "Official MATS programme site, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -270,7 +277,8 @@
         "Screening test answers",
         "Scanned handwritten solution",
         "Portfolio link (optional)"
-      ]
+      ],
+      "source": "Official KRAFTON AI Fellowship page and Greenhouse job 8934574002, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -305,7 +313,8 @@
         "CV as PDF",
         "Six written answers, up to 500 words each, in your own words",
         "Preferred tracks (up to two)"
-      ]
+      ],
+      "source": "Official AIM Fellowship site, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -341,7 +350,8 @@
         "Internship project description",
         "Recommendation letter uploaded by the recommender",
         "Passport"
-      ]
+      ],
+      "source": "Official RIKEN CBS Summer Program page, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -361,7 +371,7 @@
       ],
       "funding": "USD 1,000 per month, plus private housing and return airfare",
       "id": "kaust",
-      "link": "https://www.kaust.edu.sa",
+      "link": "https://vsrp.kaust.edu.sa/",
       "min_cgpa": 3.5,
       "name": "KAUST Visiting Student Research Program (VSRP)",
       "note": "Two to 6 month research internship. Apply to one specific project only, and only one application at a time. English test minimums: IELTS 6.5 overall, PTE 64, or Duolingo 110.",
@@ -376,7 +386,8 @@
         "One project chosen from the KAUST project finder",
         "CV and transcripts",
         "Passport"
-      ]
+      ],
+      "source": "Official KAUST VSRP page, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -414,7 +425,8 @@
         "Personal photo",
         "Volunteer record and proof of 100 hours community service per year",
         "Financial need information"
-      ]
+      ],
+      "source": "Official Wells Mountain Foundation page, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -448,7 +460,8 @@
       "documents": [
         "Letter of Intent (project title, summary, pitch, milestones, experience)",
         "Disclosure of AI use"
-      ]
+      ],
+      "source": "Official Mozilla Foundation 2027 fellowship call and RFP, checked 8 Dec 2026."
     },
     {
       "blocks": [
@@ -483,7 +496,8 @@
       "documents": [
         "Application on the official OECD careers site",
         "Cover letter for the chosen team"
-      ]
+      ],
+      "source": "Official OECD careers internship page, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -516,7 +530,8 @@
         "Application form (45 to 60 minutes)",
         "The specific question you would work on",
         "Why you are the person for it"
-      ]
+      ],
+      "source": "Official Cambridge Digital Minds fellowship page, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -550,7 +565,8 @@
       "documents": [
         "Two short answers",
         "1-minute video recorded by you"
-      ]
+      ],
+      "source": "TEDxStanford FAQ and application form, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -582,7 +598,8 @@
       "documents": [
         "Abstract, maximum 350 words",
         "EUR 10 abstract fee"
-      ]
+      ],
+      "source": "Official ISCOMS site, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -617,7 +634,8 @@
         "English proficiency letter",
         "Passport copy",
         "Course list"
-      ]
+      ],
+      "source": "HEC USEP programme (scholarship.hec.gov.pk) and IUB outreach tracker, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -650,7 +668,8 @@
         "CV",
         "All transcripts",
         "Motivation letter, maximum 2 pages"
-      ]
+      ],
+      "source": "Official EPFL Summer@EPFL page, checked 8 Dec 2026."
     },
     {
       "blocks": [
@@ -682,7 +701,8 @@
       "type": "Summer research internship",
       "documents": [
         "Application through the MIT MSRP page"
-      ]
+      ],
+      "source": "Official MIT MSRP page, checked 8 Dec 2026."
     },
     {
       "blocks": [
@@ -714,7 +734,8 @@
       "type": "Summer research internship",
       "documents": [
         "Application through the DAAD RISE portal"
-      ]
+      ],
+      "source": "DAAD RISE programme rules, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -732,7 +753,7 @@
       ],
       "funding": "CHF 2,450 per month",
       "id": "swiss-gov",
-      "link": "",
+      "link": "https://go.eskas.ch/",
       "min_cgpa": null,
       "name": "Swiss Government Excellence Scholarships 2027-28",
       "note": "Two tracks open to Pakistan: a 1-year research fellowship for doctoral candidates and a 3-year PhD scholarship. Start 1 September 2027. Remember for after a Master degree.",
@@ -743,7 +764,8 @@
       "type": "Research fellowship and PhD scholarship",
       "documents": [
         "Application through the Embassy of Switzerland in Islamabad"
-      ]
+      ],
+      "source": "Swiss Government Excellence Scholarships via the Embassy of Switzerland in Islamabad, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -771,7 +793,8 @@
       "type": "Master scholarship",
       "documents": [
         "Application with the ETH Master application"
-      ]
+      ],
+      "source": "Official ETH ESOP page, checked 8 Dec 2026."
     },
     {
       "blocks": [],
@@ -802,13 +825,153 @@
       "documents": [
         "Application on the Hungarian portal",
         "Application on HEC"
+      ],
+      "source": "Official Tempus post of 26 Nov 2026 (2027/28 call not yet open), checked 8 Dec 2026."
+    },
+    {
+      "blocks": [],
+      "country": "USA",
+      "deadline": "2026-12-15",
+      "deadline_display": "15 December 2026 (reported deadline, UNVERIFIED - confirm on sister2sister.pk or email info@sister2sister.pk)",
+      "degree_levels": [
+        "bachelor"
+      ],
+      "eligibility": "Female Pakistani citizen aged 18 to 24, enrolled in a university, 70% or higher marks in the last 3 years, not in the final year of study. Age and household-income band are not confirmed on record - check before applying.",
+      "extra_steps": [
+        "Verify the deadline and the application link on sister2sister.pk or by emailing info@sister2sister.pk - the 15 December date is not confirmed on the official site"
+      ],
+      "field_tags": [
+        "any"
+      ],
+      "funding": "Fully funded: tuition, two-way travel, health insurance, accommodation, visa fee and food. About 20 Pakistani women each summer, 12 to 50 days of US university courses.",
+      "id": "sister2sister",
+      "link": "https://www.sister2sister.pk/",
+      "min_cgpa": null,
+      "name": "Sister2Sister Exchange Program (USA) 2027",
+      "note": "Best demographic fit in the whole list: a Pakistani woman undergraduate in STEM, fully funded US summer. But the 15 December 2026 deadline is reported by secondary sources only - as fetched on 8 December 2026 the official site showed only a local Karachi programme, with no US exchange call and no deadline. Verify on sister2sister.pk or by email before trusting this date.",
+      "organizer": "Sister2Sister (sister2sister.pk)",
+      "region": "North America",
+      "requirements": "Online application through the official Sister2Sister portal (confirm the link on sister2sister.pk first). Short answers, academic record, proof of enrolment.",
+      "source": "Fully-funded research report, 8 Dec 2026 (secondary sources only) and applications-status.md. Deadline UNVERIFIED - no US exchange call visible on the official site as fetched 8 Dec 2026. Checked 9 Dec 2026.",
+      "status": "open",
+      "type": "Exchange programme",
+      "documents": [
+        "Online application",
+        "Academic record",
+        "Proof of enrolment",
+        "Short answers in your own words"
+      ]
+    },
+    {
+      "blocks": [],
+      "country": "Germany",
+      "deadline": "2027-01-14",
+      "deadline_display": "14 January 2027, 11:59 CET (15:59 PKT)",
+      "degree_levels": [
+        "bachelor",
+        "master"
+      ],
+      "eligibility": "Bachelor or Master student anywhere in the world, any nationality. At least 4 completed semesters by the internship. Selection is based on astronomy preparation - apply only if a listed project is clearly computing or data-led.",
+      "extra_steps": [
+        "Check the 2027 project list yourself and apply only if a project is clearly computing or data-led"
+      ],
+      "field_tags": [
+        "physics",
+        "maths",
+        "cs",
+        "engineering"
+      ],
+      "funding": "About EUR 1,000 per month net with full social benefits, travel costs supported, help finding accommodation. Up to 3 months, in person.",
+      "id": "mpia",
+      "link": "https://www.mpia.de/en/careers/internships/summer",
+      "min_cgpa": null,
+      "name": "MPIA Summer Internship 2027, Heidelberg",
+      "note": "Weak fit for an AI student: selection is explicitly based on astronomy preparation and she has none. Two places are reserved for students from developing countries. Only proceed after checking the 2027 project list for a computing-led project.",
+      "organizer": "Max Planck Institute for Astronomy (MPIA), Heidelberg",
+      "region": "Europe",
+      "requirements": "Online application, CV, transcripts, motivation statement (MPIA discourages LLM-drafted statements - write it yourself).",
+      "source": "Official MPIA page, checked 8 Dec 2026 - see fully-funded-opportunities-research.md and iscoms-mpia-pack.md. Checked 9 Dec 2026.",
+      "status": "open",
+      "type": "Summer research internship",
+      "documents": [
+        "Online application",
+        "CV",
+        "Transcripts",
+        "Motivation statement written by you"
+      ]
+    },
+    {
+      "blocks": [],
+      "country": "Remote",
+      "deadline": "2027-02-16",
+      "deadline_display": "16 February 2027, 23:59 UTC (17 February 2027, 04:59 PKT) - CNCF Term 1 date from a secondary source, UNVERIFIED",
+      "degree_levels": [
+        "bachelor",
+        "master",
+        "phd",
+        "other"
+      ],
+      "eligibility": "Age 18 or older. Eligible to work in your country of residence. Up to 3 applications per term. Only one LFX programme per career.",
+      "extra_steps": [],
+      "field_tags": [
+        "any"
+      ],
+      "funding": "Paid per programme; stipend varies by programme and country. Not every programme is funded - check the funding line on each project before applying.",
+      "id": "lfx-mentorship",
+      "link": "https://mentorship.linuxfoundation.org/",
+      "min_cgpa": null,
+      "name": "LFX Mentorship, Spring 2027",
+      "note": "Good backup to GSoC and Outreachy. Projects list mid-January 2027. Stipend amounts are UNVERIFIED.",
+      "organizer": "Linux Foundation",
+      "region": "Remote",
+      "requirements": "Application to a listed project when the Spring 2027 projects are published (mid-January 2027).",
+      "source": "LFX Mentorship site and outreachy-gsoc-lfx-prep.md, checked 8 Dec 2026. Term 1 deadline from a secondary source (UNVERIFIED); stipend amounts UNVERIFIED. Checked 9 Dec 2026.",
+      "status": "not_yet_open",
+      "type": "Remote mentorship programme",
+      "documents": [
+        "Application to a listed project",
+        "Project proposal"
+      ]
+    },
+    {
+      "blocks": [],
+      "country": "USA",
+      "deadline": null,
+      "deadline_display": "2027 Pakistan call not confirmed - check pk.usembassy.gov. Do not plan around a date until the call is published.",
+      "degree_levels": [
+        "bachelor"
+      ],
+      "eligibility": "Foreign undergraduate aged 18 to 25 with at least one semester left, a leadership record and proficient English. Pakistan tracks are public policy and leadership, not AI or CS - weak subject fit.",
+      "extra_steps": [
+        "Check pk.usembassy.gov for a 2027 call before doing anything else"
+      ],
+      "field_tags": [
+        "any"
+      ],
+      "funding": "Fully funded 5-week institute in the USA (travel, accommodation, programme costs).",
+      "id": "susi",
+      "link": "https://exchanges.state.gov/non-us/program/study-us-institutes-student-leaders",
+      "min_cgpa": null,
+      "name": "SUSI Student Leaders Programme 2027 (USA)",
+      "note": "No 2027 Pakistan call was found on official sources as of 8 Dec 2026; one aggregator lists SUSI Pakistan as paused. Weak subject fit for an AI student. Only pursue if a 2027 call appears.",
+      "organizer": "US Department of State - Study of the U.S. Institutes",
+      "region": "North America",
+      "requirements": "Application through the US Embassy Pakistan call when published. A draft enquiry is in susi-national-pakistan-pack.md.",
+      "source": "Official US State Department page and susi-national-pakistan-pack.md, checked 8 Dec 2026. 2027 Pakistan call UNVERIFIED. Checked 9 Dec 2026.",
+      "status": "not_yet_open",
+      "type": "Exchange programme",
+      "documents": [
+        "Application through the US Embassy call",
+        "Leadership record",
+        "Proof of enrolment"
       ]
     }
   ],
   "meta": {
-    "as_of": "2026-12-06",
+    "as_of": "2026-12-09",
     "built_from": "Malahil Ghauri's verified fellowship research, December 2026 (workspace/fellowships/)",
     "name": "Mustaqbil scholarship database",
-    "rule": "Every deadline and eligibility rule below comes from those files. Where a deadline is not published, the entry says so. Nothing was invented."
+    "rule": "Every deadline and eligibility rule below comes from those files. Where a deadline is not published, the entry says so. Nothing was invented.",
+    "update_note": "28 entries from 9 Dec 2026. Added Sister2Sister, MPIA, LFX Mentorship and SUSI from the verified research report. Every entry now carries a source note. See README 'Sources' and 'Updating the database'."
   }
 }
