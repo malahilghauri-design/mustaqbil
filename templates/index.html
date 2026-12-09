@@ -11,7 +11,7 @@
   <div class="wrap">
     <h1>Mustaqbil</h1>
     <p class="tagline">Your future, planned. A scholarship guide for Pakistani students, built from real, verified research.</p>
-    <p class="sub">24 scholarships and fellowships, each with a real deadline, real eligibility rules and real funding. Nothing here was invented. If a deadline is not published yet, the entry says so.</p>
+    <p class="sub">{{ total }} scholarships and fellowships, each with a real deadline, real eligibility rules and real funding. Nothing here was invented. If a deadline is not published yet, the entry says so.</p>
   </div>
 </header>
 
@@ -43,6 +43,12 @@
 <section class="card" id="tracker-section">
   <h2>3. Deadline tracker</h2>
   <p>Every scholarship sorted by deadline, soonest first. Days left are counted from today.</p>
+  <p>Show only the level you study at:
+    <button class="btn chip filter-btn on" type="button" data-level="all">All levels</button>
+    <button class="btn chip filter-btn" type="button" data-level="bachelor">Bachelor (BS)</button>
+    <button class="btn chip filter-btn" type="button" data-level="master">Master (MS)</button>
+  </p>
+  <p class="muted" id="tracker-count"></p>
   <table class="table">
     <thead>
       <tr><th>Scholarship</th><th>Country</th><th>Deadline</th><th>Days left</th><th>Status</th></tr>
@@ -50,7 +56,7 @@
     <tbody>
     {% for row in tracker %}
       {% set e = row.entry %}
-      <tr>
+      <tr data-degrees="{{ ' '.join(e.degree_levels) }}">
         <td><a href="/scholarship/{{ e.id }}">{{ e.name }}</a><br><span class="muted">{{ e.type }}</span></td>
         <td>{{ e.country }}</td>
         <td>{{ e.deadline_display }}</td>
@@ -103,7 +109,7 @@
   <p><strong>Step 4, retrieval:</strong> Mustaqbil searches the real fellowship documents for passages about your best matches, using TF-IDF ranking, and shows the source file for each passage.</p>
   <p><strong>Step 5, explanation:</strong> a small local model (Qwen2.5-0.5B-Instruct, running on this machine with no API key) writes your personalised plan from the retrieved passages. If the model cannot run, the app shows an extractive summary instead and labels it clearly.</p>
   <p><strong>Step 6, plan:</strong> a dated 4-week plan is built from the real deadlines, with a document checklist for each scholarship.</p>
-  <p>Mustaqbil is a guide, not an application service. It reads a database of 24 scholarships built from one student's verified research in December 2026. Deadlines change, so always confirm the date on the official programme page before you apply. This app does not apply for you and does not store your profile.</p>
+  <p>Mustaqbil is a guide, not an application service. It reads a database of {{ total }} scholarships built from one student's verified research in December 2026. Deadlines change, so always confirm the date on the official programme page before you apply. This app does not apply for you and does not store your profile.</p>
   <p>Built by Malahil Ghauri, BS Artificial Intelligence, The Islamia University of Bahawalpur, Pakistan.</p>
 </section>
 
@@ -392,6 +398,29 @@ document.getElementById('checker-form').addEventListener('submit', function (ev)
     box.innerHTML = '<p>Something went wrong while checking. Please try again.</p>';
   });
 });
+
+document.querySelectorAll('.filter-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('on'); });
+    btn.classList.add('on');
+    const level = btn.getAttribute('data-level');
+    let shown = 0;
+    let total = 0;
+    document.querySelectorAll('#tracker-section tbody tr').forEach(function (row) {
+      total += 1;
+      const degrees = (row.getAttribute('data-degrees') || '').split(' ');
+      const show = level === 'all' || degrees.indexOf(level) !== -1;
+      row.style.display = show ? '' : 'none';
+      if (show) { shown += 1; }
+    });
+    document.getElementById('tracker-count').textContent =
+      level === 'all'
+        ? 'Showing all ' + total + ' scholarships.'
+        : 'Showing ' + shown + ' of ' + total + ' scholarships open to ' + (level === 'bachelor' ? 'Bachelor (BS)' : 'Master (MS)') + ' students.';
+  });
+});
+document.getElementById('tracker-count').textContent =
+  'Showing all ' + document.querySelectorAll('#tracker-section tbody tr').length + ' scholarships.';
 
 askDegree();
 </script>

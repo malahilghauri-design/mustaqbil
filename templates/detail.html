@@ -19,9 +19,11 @@
     <p><span class="badge {{ entry.status }}">{{ entry.status.replace('_', ' ') }}</span></p>
     <dl class="facts">
       <dt>Deadline</dt><dd>{{ entry.deadline_display }}</dd>
+      <dt>Degree level</dt><dd>{{ ', '.join(entry.degree_levels) }}</dd>
       <dt>Funding</dt><dd>{{ entry.funding }}</dd>
       <dt>Who can apply</dt><dd>{{ entry.eligibility }}</dd>
       <dt>What you need</dt><dd>{{ entry.requirements }}</dd>
+      <dt>Source</dt><dd>{{ entry.source }}</dd>
     </dl>
     <p>{{ entry.note }}</p>
     {% if checks.items %}
