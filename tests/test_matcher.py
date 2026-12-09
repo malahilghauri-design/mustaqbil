@@ -12,9 +12,9 @@ TODAY = date(2026, 12, 6)
 MALAHIL = {"degree": "bachelor", "field": "ai", "cgpa": 3.81, "countries": []}
 
 
-def test_database_loads_with_24_entries():
+def test_database_loads_with_28_entries():
     entries = load_entries()
-    assert len(entries) == 24
+    assert len(entries) == 28
 
 
 def test_every_entry_has_required_fields():
@@ -100,7 +100,7 @@ def test_country_preference_moves_matches_to_close():
 
 def test_eligibility_table_covers_every_entry():
     rows = eligibility_table(MALAHIL)
-    assert len(rows) == 24
+    assert len(rows) == 28
     states = {r["entry"]["id"]: r["state"] for r in rows}
     assert states["eth-ssrf"] == "eligible"
     assert states["msrp"] == "not eligible"

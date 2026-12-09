@@ -33,7 +33,7 @@ def test_home_page_loads():
 def test_health_endpoint():
     resp = client.get("/health")
     assert resp.status_code == 200
-    assert resp.get_json()["entries"] == 24
+    assert resp.get_json()["entries"] == 28
 
 
 def test_match_api_returns_malahil_matches():
@@ -77,7 +77,7 @@ def test_eligibility_api_returns_all_rows():
                        json={"degree": "bachelor", "field": "ai", "cgpa": 3.81})
     assert resp.status_code == 200
     rows = resp.get_json()["rows"]
-    assert len(rows) == 24
+    assert len(rows) == 28
     by_id = {r["id"]: r for r in rows}
     assert by_id["eth-ssrf"]["state"] == "eligible"
     assert by_id["msrp"]["state"] == "not eligible"
