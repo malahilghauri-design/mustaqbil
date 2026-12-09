@@ -2,7 +2,7 @@
 
 The knowledge base is the bundled sample documents in
 knowledge-base/ next to this package: short factual summaries of the
-24 scholarships, with deadlines, eligibility, funding and required
+28 scholarships, with deadlines, eligibility, funding and required
 documents. Each file is split into passages. Every passage is tagged
 with the scholarship it describes and the document it came from.
 Retrieval is TF-IDF cosine similarity over the passages, so every
@@ -38,6 +38,10 @@ FILE_TO_SCHOLARSHIP = {
     "cambridge-digital-minds.md": "cambridge-digital-minds",
     "tedx-stanford.md": "tedx",
     "iscoms.md": "iscoms",
+    "sister2sister.md": "sister2sister",
+    "mpia-summer-internship.md": "mpia",
+    "lfx-mentorship.md": "lfx-mentorship",
+    "susi-student-leaders.md": "susi",
 }
 
 # Headings inside scholarships-overview.md, matched by keyword, in order.
