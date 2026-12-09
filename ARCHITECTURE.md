@@ -21,9 +21,11 @@ profile intake
 Each step is a separate module with its own tests, so a step can be
 checked and changed on its own.
 
+![Architecture diagram](figures/architecture.svg)
+
 ## Data
 
-- `data/scholarships.json`: 24 scholarships and fellowships. Built
+- `data/scholarships.json`: 28 scholarships and fellowships. Built
   from the research files, plus the HEC USEP facts (deadline 31
   December 2026, Malaysia, CGPA 2.5 minimum, 160 seats). Every entry
   has a name, deadline, eligibility rules, funding, requirements, a
@@ -65,7 +67,7 @@ can see exactly why a scholarship ranks where it does.
 
 ## Retrieval (src/rag.py)
 
-The 13 bundled knowledge-base documents are split into 252 passages, split at
+The 17 bundled knowledge-base documents are split into 280 passages, split at
 headings and paragraph breaks and capped at about 120 words each.
 Every passage is tagged with the scholarship it describes and the
 document it came from.
@@ -129,7 +131,7 @@ Flask routes:
   checklists.
 - `POST /api/ask`: a free-text question answered only from the
   retrieved documents, with sources.
-- `POST /api/eligibility`: all 24 entries with a state (eligible,
+- `POST /api/eligibility`: all 28 entries with a state (eligible,
   eligible with extra steps, not eligible, not yet open, closed) and
   the reason.
 - `GET /scholarship/<id>`: detail page with the checklist.
@@ -154,6 +156,13 @@ are stored in `evaluation/`:
   outweighing a 5-point field advantage, and it is recorded here
   rather than hidden.
 
+![Retrieval evaluation](figures/retrieval_precision.png)
+
+![Ranking evaluation](figures/ranking.png)
+
+Both charts are drawn from `evaluation/` by
+`python scripts/plot_evaluation.py`.
+
 ## Tests
 
 `tests/` holds 40 tests (matcher, app, RAG, scoring, planner,
@@ -166,7 +175,7 @@ reported in the README.
 ## Limits, stated plainly
 
 - The database is one student's research from December 2026. It
-  covers 24 programmes. It is not a complete list of world
+  covers 28 programmes. It is not a complete list of world
   scholarships, and deadlines change. Every page tells the student to
   confirm the date on the official programme page.
 - TF-IDF retrieval matches words, not meaning. It cannot answer
