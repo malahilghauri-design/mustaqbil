@@ -31,7 +31,7 @@ checked and changed on its own.
   has a name, deadline, eligibility rules, funding, requirements, a
   short note, a document checklist and a link. Four links the files
   did not give are empty, not invented.
-- `knowledge-base/`: the 13 bundled sample documents. The RAG index
+- `knowledge-base/`: the 29 bundled sample documents. The RAG index
   is built from these files at startup. The app reads them through
   the `MUSTAQBIL_FELLOWSHIPS_DIR` setting, so the documents can move
   without a code change, and a student can point it at a folder of
@@ -67,7 +67,7 @@ can see exactly why a scholarship ranks where it does.
 
 ## Retrieval (src/rag.py)
 
-The 17 bundled knowledge-base documents are split into 280 passages, split at
+The 29 bundled knowledge-base documents are split into 357 passages, split at
 headings and paragraph breaks and capped at about 120 words each.
 Every passage is tagged with the scholarship it describes and the
 document it came from.
@@ -143,13 +143,22 @@ Flask routes:
 Two scripts in `scripts/` measure the app honestly, and the results
 are stored in `evaluation/`:
 
-- `run_retrieval_eval.py`: 10 hand-written questions from
-  `data/eval_queries.json`. Retrieval precision at 3 is
-  **10/10 = 1.00**. The right scholarship appears in the top 3
-  retrieved passages for every question.
-- `run_ranking_eval.py`: 3 test profiles from
-  `data/eval_profiles.json`. Top-1 accuracy is **2/3**, top-3 hit rate
-  is **3/3**. The one top-1 miss is a Master Physics student who
+- `run_retrieval_eval.py`: 16 hand-written questions from
+  `data/eval_queries.json` (10 direct, 6 paraphrases that do not name
+  the scholarship). Retrieval precision at 3 is
+  **15/16 = 0.94**. The right scholarship appears in the top 3
+  retrieved passages for every question except one paraphrase about
+  the CERN computing programme, which retrieves CERN Summer Student
+  passages instead of CERN openlab. The same script runs 8 negative
+  questions the documents cannot answer; the abstention rate is
+  **7/8 = 0.88**. The one failure is the Erasmus Mundus age-limit
+  question, which retrieves an LFX Mentorship passage because it
+  shares the words "age" and "programme".
+- `run_ranking_eval.py`: 10 test profiles from
+  `data/eval_profiles.json`. Top-1 accuracy is **5/10**, top-3 hit rate
+  is **7/10**. All five top-1 misses follow one pattern: entries open
+  to every field with a near deadline (TEDxStanford, Mozilla) outrank
+  exact field fits. The known case is a Master Physics student who
   prefers Switzerland: the formula ranks the Mozilla fellowship first
   (deadline in 12 days, open to every field) ahead of CERN openlab.
   That is the formula working as documented, deadline urgency
@@ -165,7 +174,7 @@ Both charts are drawn from `evaluation/` by
 
 ## Tests
 
-`tests/` holds 40 tests (matcher, app, RAG, scoring, planner,
+`tests/` holds 47 tests (matcher, app, RAG, scoring, planner,
 explanation). Run them with `python -m pytest tests/ -q` from the
 project folder. The model is not loaded in tests; the explanation tests
 force the extractive path, so the suite stays fast and deterministic.

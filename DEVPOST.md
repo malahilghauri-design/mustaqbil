@@ -37,7 +37,7 @@ app runs a six step flow:
 6. **Checklists.** Every scholarship has a document checklist taken
    from its real requirements.
 
-The app also has a deadline tracker for all 24 scholarships, an
+The app also has a deadline tracker for all 28 scholarships, an
 eligibility checker that explains why each scholarship fits or not,
 and a question box where a student can ask about any deadline,
 eligibility rule, funding amount or document. Every answer shows its
@@ -47,7 +47,7 @@ instead of guessing.
 ## Who it helps
 
 Pakistani undergraduate and graduate students who want to study or
-research abroad on a full scholarship. The database covers 24
+research abroad on a full scholarship. The database covers 28
 scholarships and fellowships, including ETH Zurich Summer Research
 Fellowship, CERN Summer Student Programme, KRAFTON AI Fellowship,
 KAUST VSRP, RIKEN CBS, Wells Mountain, HEC USEP and the Mozilla
@@ -56,22 +56,25 @@ December 2026.
 
 ## How the AI works
 
-The knowledge base is a JSON database of 24 scholarships, built only
+The knowledge base is a JSON database of 28 scholarships, built only
 from my own fellowship research files, plus the HEC USEP facts. No
-scholarship, deadline or eligibility rule was invented. Four entries
-whose official link I could not find have an empty link, not a guessed
-one.
+scholarship, deadline or eligibility rule was invented. Two entries
+(DAAD RISE and Stipendium Hungaricum) whose official link I could not
+find have an empty link, not a guessed one.
 
-Retrieval is a real RAG pipeline. The 13 research documents are split
-into 282 passages. A TF-IDF index ranks them by cosine similarity for
+Retrieval is a real RAG pipeline. The 29 knowledge-base documents are
+split into 357 passages. A TF-IDF index ranks them by cosine similarity for
 each query. Two guards keep answers honest: a passage must score at
 least 0.08 and share at least two meaningful words with the query, and
-CGPA and GPA are treated as the same word. Measured on 10 hand-written
+CGPA and GPA are treated as the same word. Measured on 16 hand-written
 test questions, the right scholarship appears in the top 3 retrieved
-passages for all 10, a precision of 1.00. Ranking was measured on 3
-test profiles: top-1 accuracy 2/3, top-3 hit rate 3/3. The one top-1
-miss is documented in the README: deadline urgency outweighed a small
-field advantage, which is the formula working as written.
+passages for 15, a precision of 0.94. On 8 negative questions the
+documents cannot answer, the app correctly says it does not know for 7.
+Ranking was measured on 10 test profiles: top-1 accuracy 5/10, top-3
+hit rate 7/10. The top-1 misses follow one pattern: entries open to
+every field with a near deadline, such as TEDxStanford and Mozilla,
+outrank exact field fits, which is the formula working as documented
+and is recorded in the README rather than hidden.
 
 Reasoning is done by Qwen2.5-0.5B-Instruct, a small open model that
 runs locally on CPU with no API key. It only ever restates the

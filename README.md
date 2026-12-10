@@ -23,7 +23,7 @@ AI App" hackathon.
    every score.
 3. **Real RAG.** The bundled knowledge base in `knowledge-base/`
    holds short factual documents for all 28 scholarships, split into
-   280 passages and indexed with TF-IDF. Every answer shows the
+   357 passages and indexed with TF-IDF. Every answer shows the
    source file and section it came from. If no passage answers the
    question, the app says so instead of guessing.
 4. **Local small model.** Qwen2.5-0.5B-Instruct runs on CPU with no
@@ -114,21 +114,37 @@ force the extractive path, so the suite stays fast and deterministic.
 Evaluation is measured honestly, not assumed. The scripts are in
 `scripts/` and the results are in `evaluation/`.
 
-- **Retrieval precision at 3: 10/10 = 1.00.** Run with
-  `python scripts/run_retrieval_eval.py`. For each of 10 hand-written
-  questions in `data/eval_queries.json`, the right scholarship
-  appears in the top 3 retrieved passages. Two real improvements were
+- **Retrieval precision at 3: 15/16 = 0.94.** Run with
+  `python scripts/run_retrieval_eval.py`. For each of 16 hand-written
+  questions in `data/eval_queries.json` (10 direct, 6 paraphrases
+  that do not name the scholarship), the right scholarship
+  appears in the top 3 retrieved passages. The one miss is a
+  paraphrase about the CERN computing programme: it retrieves CERN
+  Summer Student passages instead of CERN openlab, because the two
+  programmes share the same words. Two real improvements were
   needed to reach this: CGPA and GPA are treated as the same word,
   and a passage counts its scholarship tag as a term, so a chunk that
   only holds the fact still matches a query that names the
   scholarship.
-- **Ranking: top-1 accuracy 2/3, top-3 hit rate 3/3.** Run with
-  `python scripts/run_ranking_eval.py`. The one top-1 miss is a
-  Master Physics student who prefers Switzerland: the formula ranks
-  the Mozilla fellowship first (deadline in 12 days, open to every
-  field) ahead of CERN openlab. That is the formula working as
-  documented, deadline urgency outweighing a 5-point field advantage,
-  and it is recorded here rather than hidden.
+- **Abstention rate: 7/8 = 0.88.** The same script also runs 8
+  negative questions the documents cannot answer, such as the
+  deadline of the Fulbright programme. For 7 of them the app returns
+  nothing and says it does not know. The one failure is "What is the
+  age limit for the Erasmus Mundus programme?", which retrieves an
+  LFX Mentorship passage because it shares the words "age" and
+  "programme".
+- **Ranking: top-1 accuracy 5/10, top-3 hit rate 7/10.** Run with
+  `python scripts/run_ranking_eval.py`. The set grew from 3 profiles
+  to 10, covering engineering, maths, medicine and PhD students and a
+  low CGPA of 2.80. All five top-1 misses follow one pattern:
+  entries open to every field with a near deadline (TEDxStanford,
+  Mozilla) outrank exact field fits, because any-field scores 20
+  points and a deadline within 14 days scores 22. That is the
+  formula working as documented, and it is recorded here rather
+  than hidden. The known case is the Master Physics student who
+  prefers Switzerland: the formula ranks the Mozilla fellowship
+  first (deadline in 12 days, open to every field) ahead of CERN
+  openlab.
 
 ![Retrieval evaluation](figures/retrieval_precision.png)
 
@@ -243,8 +259,8 @@ page.
 6. **Test before pushing.** Run `python -m pytest tests/ -q` and
    `python scripts/run_retrieval_eval.py` and
    `python scripts/run_ranking_eval.py`. The evaluation numbers in
-   this README (retrieval precision at 3 of 10/10, ranking top-1 2/3
-   and top-3 3/3) must still hold; if they change, say so honestly
+   this README (retrieval precision at 3 of 15/16, abstention 7/8,
+   ranking top-1 5/10 and top-3 7/10) must still hold; if they change, say so honestly
    instead of hiding it.
 
 ## Honest limitations
