@@ -1,8 +1,11 @@
 {
   "metric": "precision@3",
-  "hits": 10,
-  "total": 10,
-  "precision": 1.0,
+  "hits": 15,
+  "total": 16,
+  "precision": 0.94,
+  "negative_total": 8,
+  "negative_abstained": 7,
+  "abstention_rate": 0.88,
   "results": [
     {
       "query": "What is the deadline for the ETH Zurich summer research fellowship?",
@@ -12,17 +15,17 @@
       "retrieved": [
         "eth-ssrf",
         "eth-ssrf",
-        "eth-ssrf"
+        "esop"
       ],
       "scores": [
-        0.667,
-        0.627,
-        0.351
+        0.659,
+        0.621,
+        0.347
       ],
       "sources": [
         "eth-ssrf.md",
         "scholarships-overview.md",
-        "eth-ssrf.md"
+        "esop.md"
       ],
       "hit": true
     },
@@ -37,9 +40,9 @@
         "krafton"
       ],
       "scores": [
-        0.635,
-        0.635,
-        0.341
+        0.651,
+        0.651,
+        0.347
       ],
       "sources": [
         "krafton-ai-fellowship.md",
@@ -59,9 +62,9 @@
         "kaust"
       ],
       "scores": [
-        0.398,
-        0.398,
-        0.188
+        0.403,
+        0.403,
+        0.201
       ],
       "sources": [
         "kaust-vsrp.md",
@@ -81,9 +84,9 @@
         "cern-summer"
       ],
       "scores": [
-        0.553,
-        0.553,
-        0.539
+        0.555,
+        0.555,
+        0.542
       ],
       "sources": [
         "cern-summer-student.md",
@@ -103,14 +106,14 @@
         "hec-usep"
       ],
       "scores": [
-        0.687,
-        0.378,
-        0.309
+        0.664,
+        0.664,
+        0.355
       ],
       "sources": [
+        "hec-usep.md",
         "scholarships-overview.md",
-        "scholarships-overview.md",
-        "scholarships-overview.md"
+        "hec-usep.md"
       ],
       "hit": true
     },
@@ -125,9 +128,9 @@
         "mozilla"
       ],
       "scores": [
-        0.437,
-        0.437,
-        0.323
+        0.449,
+        0.449,
+        0.328
       ],
       "sources": [
         "mozilla-fellowship.md",
@@ -147,9 +150,9 @@
         "wells-mountain"
       ],
       "scores": [
-        0.404,
-        0.404,
-        0.378
+        0.412,
+        0.412,
+        0.389
       ],
       "sources": [
         "scholarships-overview.md",
@@ -169,9 +172,9 @@
         "kaust"
       ],
       "scores": [
-        0.365,
-        0.365,
-        0.352
+        0.375,
+        0.375,
+        0.358
       ],
       "sources": [
         "kaust-vsrp.md",
@@ -191,9 +194,9 @@
         "riken"
       ],
       "scores": [
-        0.587,
-        0.587,
-        0.405
+        0.599,
+        0.599,
+        0.419
       ],
       "sources": [
         "riken-cbs-summer-program.md",
@@ -213,16 +216,220 @@
         "caltech-surf"
       ],
       "scores": [
-        0.602,
-        0.175,
-        0.172
+        0.594,
+        0.594,
+        0.163
       ],
       "sources": [
+        "caltech-surf.md",
         "scholarships-overview.md",
-        "scholarships-overview.md",
+        "caltech-surf.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "When is the last date to apply for the Zurich summer research programme?",
+      "expected": [
+        "eth-ssrf"
+      ],
+      "retrieved": [
+        "eth-ssrf",
+        "cern-summer",
+        "cern-summer"
+      ],
+      "scores": [
+        0.278,
+        0.26,
+        0.26
+      ],
+      "sources": [
+        "eth-ssrf.md",
+        "cern-summer-student.md",
         "scholarships-overview.md"
       ],
       "hit": true
+    },
+    {
+      "query": "How much does the CERN computing summer programme pay per day?",
+      "expected": [
+        "cern-openlab"
+      ],
+      "retrieved": [
+        "cern-summer",
+        "cern-summer",
+        "cern-summer"
+      ],
+      "scores": [
+        0.233,
+        0.233,
+        0.202
+      ],
+      "sources": [
+        "cern-summer-student.md",
+        "scholarships-overview.md",
+        "cern-summer-student.md"
+      ],
+      "hit": false
+    },
+    {
+      "query": "What GPA do I need for the Saudi research internship?",
+      "expected": [
+        "kaust"
+      ],
+      "retrieved": [
+        "kaust",
+        "kaust",
+        "kaust"
+      ],
+      "scores": [
+        0.184,
+        0.184,
+        0.181
+      ],
+      "sources": [
+        "kaust-vsrp.md",
+        "scholarships-overview.md",
+        "kaust-vsrp.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "Can I study a semester abroad through the HEC exchange?",
+      "expected": [
+        "hec-usep"
+      ],
+      "retrieved": [
+        "hec-usep",
+        "hec-usep",
+        "hec-usep"
+      ],
+      "scores": [
+        0.323,
+        0.323,
+        0.161
+      ],
+      "sources": [
+        "hec-usep.md",
+        "scholarships-overview.md",
+        "hec-usep.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "Is there a fully funded scholarship to study in Hungary?",
+      "expected": [
+        "stipendium"
+      ],
+      "retrieved": [
+        "stipendium",
+        "stipendium",
+        "susi"
+      ],
+      "scores": [
+        0.357,
+        0.357,
+        0.237
+      ],
+      "sources": [
+        "scholarships-overview.md",
+        "stipendium-hungaricum.md",
+        "susi-student-leaders.md"
+      ],
+      "hit": true
+    },
+    {
+      "query": "What is the monthly stipend for the OECD internship in Paris?",
+      "expected": [
+        "oecd"
+      ],
+      "retrieved": [
+        "oecd",
+        "oecd",
+        "oecd"
+      ],
+      "scores": [
+        0.368,
+        0.368,
+        0.341
+      ],
+      "sources": [
+        "oecd-internship.md",
+        "scholarships-overview.md",
+        "oecd-internship.md"
+      ],
+      "hit": true
+    }
+  ],
+  "negative_results": [
+    {
+      "query": "What is the deadline for the Fulbright programme?",
+      "expected": "abstain",
+      "retrieved": [],
+      "scores": [],
+      "sources": [],
+      "abstained": true
+    },
+    {
+      "query": "Does KAUST pay for flights for family members?",
+      "expected": "abstain",
+      "retrieved": [],
+      "scores": [],
+      "sources": [],
+      "abstained": true
+    },
+    {
+      "query": "What is the weather in Zurich next week?",
+      "expected": "abstain",
+      "retrieved": [],
+      "scores": [],
+      "sources": [],
+      "abstained": true
+    },
+    {
+      "query": "How do I apply for the Rhodes Scholarship?",
+      "expected": "abstain",
+      "retrieved": [],
+      "scores": [],
+      "sources": [],
+      "abstained": true
+    },
+    {
+      "query": "What is the deadline for the Chevening scholarship?",
+      "expected": "abstain",
+      "retrieved": [],
+      "scores": [],
+      "sources": [],
+      "abstained": true
+    },
+    {
+      "query": "Can I get a scholarship to study medicine in Australia?",
+      "expected": "abstain",
+      "retrieved": [],
+      "scores": [],
+      "sources": [],
+      "abstained": true
+    },
+    {
+      "query": "What is the age limit for the Erasmus Mundus programme?",
+      "expected": "abstain",
+      "retrieved": [
+        "lfx-mentorship"
+      ],
+      "scores": [
+        0.169
+      ],
+      "sources": [
+        "lfx-mentorship.md"
+      ],
+      "abstained": false
+    },
+    {
+      "query": "What documents do I need for the Gates Cambridge scholarship?",
+      "expected": "abstain",
+      "retrieved": [],
+      "scores": [],
+      "sources": [],
+      "abstained": true
     }
   ]
 }

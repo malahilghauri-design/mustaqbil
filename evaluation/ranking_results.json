@@ -1,9 +1,9 @@
 {
-  "top_1_correct": 2,
-  "top_3_hits": 3,
-  "total": 3,
-  "top_1_accuracy": 0.67,
-  "top_3_hit_rate": 1.0,
+  "top_1_correct": 5,
+  "top_3_hits": 7,
+  "total": 10,
+  "top_1_accuracy": 0.5,
+  "top_3_hit_rate": 0.7,
   "results": [
     {
       "name": "Malahil, BS Artificial Intelligence, CGPA 3.81, no country preference",
@@ -17,15 +17,15 @@
         "eth-ssrf",
         "aim",
         "tedx",
-        "mozilla",
-        "krafton"
+        "sister2sister",
+        "mozilla"
       ],
       "fit_scores": [
         97,
         97,
         92,
         92,
-        88
+        92
       ],
       "top_1_correct": true,
       "top_3_hit": true
@@ -79,6 +79,179 @@
       ],
       "top_1_correct": false,
       "top_3_hit": true
+    },
+    {
+      "name": "BS Engineering, CGPA 3.50, prefers Switzerland",
+      "expected_top_1": "cern-openlab",
+      "expected_top_3": [
+        "cern-openlab",
+        "cern-summer",
+        "mpia"
+      ],
+      "ranked_top_5": [
+        "mozilla",
+        "hec-usep",
+        "cern-openlab",
+        "cern-summer",
+        "tedx"
+      ],
+      "fit_scores": [
+        92,
+        88,
+        87,
+        87,
+        82
+      ],
+      "top_1_correct": false,
+      "top_3_hit": true
+    },
+    {
+      "name": "MS Mathematics, CGPA 3.70, no country preference",
+      "expected_top_1": "cern-openlab",
+      "expected_top_3": [
+        "cern-openlab",
+        "cern-summer",
+        "mozilla"
+      ],
+      "ranked_top_5": [
+        "tedx",
+        "mozilla",
+        "krafton",
+        "mpia",
+        "cern-openlab"
+      ],
+      "fit_scores": [
+        92,
+        92,
+        88,
+        87,
+        87
+      ],
+      "top_1_correct": false,
+      "top_3_hit": false
+    },
+    {
+      "name": "PhD, Physics, CGPA 3.90, prefers Switzerland",
+      "expected_top_1": "mozilla",
+      "expected_top_3": [
+        "mozilla",
+        "cambridge-digital-minds",
+        "riken"
+      ],
+      "ranked_top_5": [
+        "mozilla",
+        "tedx",
+        "riken",
+        "cambridge-digital-minds"
+      ],
+      "fit_scores": [
+        92,
+        82,
+        72,
+        72
+      ],
+      "top_1_correct": true,
+      "top_3_hit": true
+    },
+    {
+      "name": "BS Artificial Intelligence, CGPA 2.80, no country preference",
+      "expected_top_1": "eth-ssrf",
+      "expected_top_3": [
+        "eth-ssrf",
+        "hec-usep",
+        "caltech-surf"
+      ],
+      "ranked_top_5": [
+        "eth-ssrf",
+        "aim",
+        "tedx",
+        "sister2sister",
+        "mozilla"
+      ],
+      "fit_scores": [
+        97,
+        97,
+        92,
+        92,
+        92
+      ],
+      "top_1_correct": true,
+      "top_3_hit": true
+    },
+    {
+      "name": "BS Computer Science, CGPA 3.60, prefers USA",
+      "expected_top_1": "caltech-surf",
+      "expected_top_3": [
+        "caltech-surf",
+        "tedx",
+        "mozilla"
+      ],
+      "ranked_top_5": [
+        "tedx",
+        "sister2sister",
+        "mozilla",
+        "hec-usep",
+        "eth-ssrf"
+      ],
+      "fit_scores": [
+        92,
+        92,
+        92,
+        88,
+        87
+      ],
+      "top_1_correct": false,
+      "top_3_hit": false
+    },
+    {
+      "name": "BS Artificial Intelligence, CGPA 3.90, prefers South Korea",
+      "expected_top_1": "aim",
+      "expected_top_3": [
+        "aim",
+        "krafton",
+        "mozilla"
+      ],
+      "ranked_top_5": [
+        "aim",
+        "mozilla",
+        "krafton",
+        "hec-usep",
+        "eth-ssrf"
+      ],
+      "fit_scores": [
+        97,
+        92,
+        88,
+        88,
+        87
+      ],
+      "top_1_correct": true,
+      "top_3_hit": true
+    },
+    {
+      "name": "BS Medicine, CGPA 3.00, prefers UK",
+      "expected_top_1": "cambridge-digital-minds",
+      "expected_top_3": [
+        "cambridge-digital-minds",
+        "iscoms",
+        "wells-mountain"
+      ],
+      "ranked_top_5": [
+        "mozilla",
+        "hec-usep",
+        "tedx",
+        "sister2sister",
+        "cambridge-digital-minds"
+      ],
+      "fit_scores": [
+        92,
+        88,
+        82,
+        82,
+        82
+      ],
+      "top_1_correct": false,
+      "top_3_hit": false
     }
   ]
 }
