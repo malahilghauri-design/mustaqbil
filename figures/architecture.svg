@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="700" viewBox="0 0 1020 700" role="img" aria-label="Mustaqbil pipeline diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f6690"/>
+    </marker>
+    <marker id="arrow-side" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1b7f7a"/>
+    </marker>
+  </defs>
+  <rect width="1020" height="700" fill="#ffffff"/>
+  <text x="510" y="34" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#1a2b3c">Mustaqbil pipeline: from a student profile to a dated plan</text>
+  <text x="510" y="58" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#5a6b7a">Every answer comes from the real database and documents, with sources shown</text>
+
+  <!-- Step 1 -->
+  <rect x="60" y="96" width="470" height="56" rx="8" fill="#eef4f8" stroke="#2f6690" stroke-width="1.5"/>
+  <text x="295" y="119" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1a2b3c">1. Profile intake</text>
+  <text x="295" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">degree, field, CGPA, preferred countries</text>
+  <line x1="295" y1="152" x2="295" y2="172" stroke="#2f6690" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <rect x="60" y="176" width="470" height="56" rx="8" fill="#ffffff" stroke="#2f6690" stroke-width="1.5"/>
+  <text x="295" y="199" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1a2b3c">2. Matching (matcher.py)</text>
+  <text x="295" y="220" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">hard rules checked, reason shown for each miss</text>
+  <line x1="295" y1="232" x2="295" y2="252" stroke="#2f6690" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <rect x="60" y="256" width="470" height="56" rx="8" fill="#ffffff" stroke="#2f6690" stroke-width="1.5"/>
+  <text x="295" y="279" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1a2b3c">3. Fit-score ranking (scoring.py)</text>
+  <text x="295" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">eligibility 40, field 25, deadline 25, country 10</text>
+  <line x1="295" y1="312" x2="295" y2="332" stroke="#2f6690" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <rect x="60" y="336" width="470" height="56" rx="8" fill="#ffffff" stroke="#2f6690" stroke-width="1.5"/>
+  <text x="295" y="359" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1a2b3c">4. RAG retrieval (rag.py)</text>
+  <text x="295" y="380" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">TF-IDF over 252 passages, top 5 with sources</text>
+  <line x1="295" y1="392" x2="295" y2="412" stroke="#2f6690" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 5 -->
+  <rect x="60" y="416" width="470" height="56" rx="8" fill="#e6f4f1" stroke="#1b7f7a" stroke-width="1.5"/>
+  <text x="295" y="439" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1a2b3c">5. Explanation (explain.py + llm.py)</text>
+  <text x="295" y="460" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">local model, or extractive summary if no model loads</text>
+  <line x1="295" y1="472" x2="295" y2="492" stroke="#2f6690" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 6 -->
+  <rect x="60" y="496" width="470" height="56" rx="8" fill="#ffffff" stroke="#2f6690" stroke-width="1.5"/>
+  <text x="295" y="519" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1a2b3c">6. Dated 4-week plan (planner.py)</text>
+  <text x="295" y="540" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">tasks built from the real deadlines</text>
+  <line x1="295" y1="552" x2="295" y2="572" stroke="#2f6690" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 7 -->
+  <rect x="60" y="576" width="470" height="56" rx="8" fill="#ffffff" stroke="#2f6690" stroke-width="1.5"/>
+  <text x="295" y="599" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1a2b3c">7. Document checklists (planner.py)</text>
+  <text x="295" y="620" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">one checklist per scholarship, from its requirements</text>
+
+  <!-- Data A: scholarships.json -->
+  <rect x="610" y="176" width="350" height="76" rx="8" fill="#eef4f8" stroke="#1b7f7a" stroke-width="1.5"/>
+  <text x="785" y="202" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1a2b3c">data/scholarships.json</text>
+  <text x="785" y="223" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">24 entries: deadlines, rules, funding,</text>
+  <text x="785" y="241" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">checklists, links</text>
+  <line x1="610" y1="214" x2="534" y2="214" stroke="#1b7f7a" stroke-width="2" marker-end="url(#arrow-side)"/>
+
+  <!-- Data B: knowledge-base -->
+  <rect x="610" y="336" width="350" height="76" rx="8" fill="#eef4f8" stroke="#1b7f7a" stroke-width="1.5"/>
+  <text x="785" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1a2b3c">knowledge-base/</text>
+  <text x="785" y="383" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">13 documents, 252 passages,</text>
+  <text x="785" y="401" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">public programme facts only</text>
+  <line x1="610" y1="374" x2="534" y2="374" stroke="#1b7f7a" stroke-width="2" marker-end="url(#arrow-side)"/>
+
+  <!-- Data C: local model -->
+  <rect x="610" y="416" width="350" height="76" rx="8" fill="#e6f4f1" stroke="#1b7f7a" stroke-width="1.5"/>
+  <text x="785" y="442" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1a2b3c">Local model (CPU, no API key)</text>
+  <text x="785" y="463" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">Qwen2.5-0.5B-Instruct, fallback</text>
+  <text x="785" y="481" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" fill="#33475a">SmolLM2-135M, then extractive</text>
+  <line x1="610" y1="454" x2="534" y2="454" stroke="#1b7f7a" stroke-width="2" marker-end="url(#arrow-side)"/>
+
+  <text x="510" y="668" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#5a6b7a">No answer is produced without retrieved evidence. If no passage answers, the app says so instead of guessing.</text>
+</svg>
