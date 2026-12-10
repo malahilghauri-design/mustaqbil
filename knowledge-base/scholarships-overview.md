@@ -1,6 +1,6 @@
 # Scholarships and fellowships: public facts
 
-Short factual summaries of 24 scholarships, fellowships and exchange programmes, with deadlines, eligibility, funding and required documents. Every fact comes from the public programme pages. If a deadline is not published yet, the entry says so.
+Short factual summaries of the scholarships, fellowships and exchange programmes in the database, with deadlines, eligibility, funding and required documents. Every fact comes from the public programme pages. If a deadline is not published yet, the entry says so.
 
 ## ETH Student Summer Research Fellowship (SSRF) 2027
 
