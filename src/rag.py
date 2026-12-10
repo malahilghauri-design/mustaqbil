@@ -42,6 +42,18 @@ FILE_TO_SCHOLARSHIP = {
     "mpia-summer-internship.md": "mpia",
     "lfx-mentorship.md": "lfx-mentorship",
     "susi-student-leaders.md": "susi",
+    "cern-openlab.md": "cern-openlab",
+    "caltech-surf.md": "caltech-surf",
+    "gsoc.md": "gsoc",
+    "outreachy.md": "outreachy",
+    "mats.md": "mats",
+    "hec-usep.md": "hec-usep",
+    "epfl.md": "epfl",
+    "msrp.md": "msrp",
+    "daad-rise.md": "daad-rise",
+    "swiss-gov.md": "swiss-gov",
+    "esop.md": "esop",
+    "stipendium-hungaricum.md": "stipendium",
 }
 
 # Headings inside scholarships-overview.md, matched by keyword, in order.
