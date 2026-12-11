@@ -67,7 +67,7 @@ can see exactly why a scholarship ranks where it does.
 
 ## Retrieval (src/rag.py)
 
-The 29 bundled knowledge-base documents are split into 357 passages, split at
+The 29 bundled knowledge-base documents are split into 390 passages, split at
 headings and paragraph breaks and capped at about 120 words each.
 Every passage is tagged with the scholarship it describes and the
 document it came from.
@@ -146,14 +146,19 @@ are stored in `evaluation/`:
 - `run_retrieval_eval.py`: 16 hand-written questions from
   `data/eval_queries.json` (10 direct, 6 paraphrases that do not name
   the scholarship). Retrieval precision at 3 is
-  **15/16 = 0.94**. The right scholarship appears in the top 3
-  retrieved passages for every question except one paraphrase about
-  the CERN computing programme, which retrieves CERN Summer Student
-  passages instead of CERN openlab. The same script runs 8 negative
-  questions the documents cannot answer; the abstention rate is
-  **7/8 = 0.88**. The one failure is the Erasmus Mundus age-limit
-  question, which retrieves an LFX Mentorship passage because it
-  shares the words "age" and "programme".
+  **16/16 = 1.00**. The right scholarship appears in the top 3
+  retrieved passages for every question. Two fixes on 10 Dec 2026
+  closed the last two gaps: the CERN openlab documents now say
+  plainly that it is a computing summer programme (a paraphrase about
+  it used to retrieve CERN Summer Student instead), and words too
+  common to tell scholarships apart, such as "programme" and
+  "scholarship", no longer count when checking that a passage shares
+  terms with a query. The same script runs 8 negative questions the
+  documents cannot answer; the abstention rate is
+  **8/8 = 1.00**. The last failure, the Erasmus Mundus age-limit
+  question, was fixed by the same common-words guard: it used to
+  retrieve an LFX Mentorship passage because it shares the words
+  "age" and "programme".
 - `run_ranking_eval.py`: 10 test profiles from
   `data/eval_profiles.json`. Top-1 accuracy is **5/10**, top-3 hit rate
   is **7/10**. All five top-1 misses follow one pattern: entries open

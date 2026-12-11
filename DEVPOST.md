@@ -58,18 +58,19 @@ December 2026.
 
 The knowledge base is a JSON database of 28 scholarships, built only
 from my own fellowship research files, plus the HEC USEP facts. No
-scholarship, deadline or eligibility rule was invented. Two entries
-(DAAD RISE and Stipendium Hungaricum) whose official link I could not
-find have an empty link, not a guessed one.
+scholarship, deadline or eligibility rule was invented. Every entry
+now carries a verified official link: the last two gaps (DAAD RISE
+and Stipendium Hungaricum) were closed on 10 Dec 2026 with links
+checked on the official DAAD and Stipendium Hungaricum pages.
 
 Retrieval is a real RAG pipeline. The 29 knowledge-base documents are
-split into 357 passages. A TF-IDF index ranks them by cosine similarity for
+split into 390 passages. A TF-IDF index ranks them by cosine similarity for
 each query. Two guards keep answers honest: a passage must score at
 least 0.08 and share at least two meaningful words with the query, and
 CGPA and GPA are treated as the same word. Measured on 16 hand-written
 test questions, the right scholarship appears in the top 3 retrieved
-passages for 15, a precision of 0.94. On 8 negative questions the
-documents cannot answer, the app correctly says it does not know for 7.
+passages for all 16, a precision of 1.00. On 8 negative questions the
+documents cannot answer, the app correctly says it does not know for all 8.
 Ranking was measured on 10 test profiles: top-1 accuracy 5/10, top-3
 hit rate 7/10. The top-1 misses follow one pattern: entries open to
 every field with a near deadline, such as TEDxStanford and Mozilla,

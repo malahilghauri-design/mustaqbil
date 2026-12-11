@@ -23,7 +23,7 @@ AI App" hackathon.
    every score.
 3. **Real RAG.** The bundled knowledge base in `knowledge-base/`
    holds short factual documents for all 28 scholarships, split into
-   357 passages and indexed with TF-IDF. Every answer shows the
+   390 passages and indexed with TF-IDF. Every answer shows the
    source file and section it came from. If no passage answers the
    question, the app says so instead of guessing.
 4. **Local small model.** Qwen2.5-0.5B-Instruct runs on CPU with no
@@ -114,24 +114,27 @@ force the extractive path, so the suite stays fast and deterministic.
 Evaluation is measured honestly, not assumed. The scripts are in
 `scripts/` and the results are in `evaluation/`.
 
-- **Retrieval precision at 3: 15/16 = 0.94.** Run with
+- **Retrieval precision at 3: 16/16 = 1.00.** Run with
   `python scripts/run_retrieval_eval.py`. For each of 16 hand-written
   questions in `data/eval_queries.json` (10 direct, 6 paraphrases
   that do not name the scholarship), the right scholarship
-  appears in the top 3 retrieved passages. The one miss is a
-  paraphrase about the CERN computing programme: it retrieves CERN
-  Summer Student passages instead of CERN openlab, because the two
-  programmes share the same words. Two real improvements were
+  appears in the top 3 retrieved passages. Two real improvements were
   needed to reach this: CGPA and GPA are treated as the same word,
   and a passage counts its scholarship tag as a term, so a chunk that
   only holds the fact still matches a query that names the
-  scholarship.
-- **Abstention rate: 7/8 = 0.88.** The same script also runs 8
+  scholarship. On 10 Dec 2026 two more were fixed: the CERN openlab
+  documents now say plainly that it is a computing summer programme
+  (a paraphrase about it used to retrieve CERN Summer Student
+  instead), and words too common to tell scholarships apart, such as
+  "programme" and "scholarship", no longer count when checking that a
+  passage shares terms with a query.
+- **Abstention rate: 8/8 = 1.00.** The same script also runs 8
   negative questions the documents cannot answer, such as the
-  deadline of the Fulbright programme. For 7 of them the app returns
-  nothing and says it does not know. The one failure is "What is the
-  age limit for the Erasmus Mundus programme?", which retrieves an
-  LFX Mentorship passage because it shares the words "age" and
+  deadline of the Fulbright programme. For all 8 the app returns
+  nothing and says it does not know. The last failure, "What is the
+  age limit for the Erasmus Mundus programme?", was fixed on 10 Dec
+  2026 by the same common-words guard: it used to retrieve an LFX
+  Mentorship passage because it shares the words "age" and
   "programme".
 - **Ranking: top-1 accuracy 5/10, top-3 hit rate 7/10.** Run with
   `python scripts/run_ranking_eval.py`. The set grew from 3 profiles
@@ -259,7 +262,7 @@ page.
 6. **Test before pushing.** Run `python -m pytest tests/ -q` and
    `python scripts/run_retrieval_eval.py` and
    `python scripts/run_ranking_eval.py`. The evaluation numbers in
-   this README (retrieval precision at 3 of 15/16, abstention 7/8,
+   this README (retrieval precision at 3 of 16/16, abstention 8/8,
    ranking top-1 5/10 and top-3 7/10) must still hold; if they change, say so honestly
    instead of hiding it.
 
