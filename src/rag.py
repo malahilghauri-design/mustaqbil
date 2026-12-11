@@ -91,6 +91,18 @@ MIN_SCORE = 0.08
 _WORDS = re.compile(r"\S+")
 _TOKEN = re.compile(r"[a-z0-9]+")
 
+# Words so common across the knowledge base that they cannot tell one
+# scholarship from another. They do not count when checking that a
+# passage shares terms with the query, so a question about a programme
+# that is not in the documents cannot match on "age" plus "programme"
+# alone. A question must share at least two words that actually
+# discriminate, or it is not answered.
+GENERIC_TERMS = {
+    "programme", "program", "scholarship", "fellowship", "internship",
+    "student", "students", "study", "apply", "application", "deadline",
+    "funding", "eligibility",
+}
+
 # Pakistani students write CGPA, the documents usually write GPA.
 # Expand both ways so a query and a passage can meet.
 SYNONYMS = {"cgpa": ["gpa"], "gpa": ["cgpa"]}
@@ -137,7 +149,11 @@ def chunk_file(path, filename):
         nonlocal paragraph
         text = " ".join(p.strip() for p in paragraph if p.strip())
         paragraph = []
-        if len(text) < 40:
+        # 20 characters, not 40: a deadline line such as
+        # "Deadline: 22 February 2027" is 27 characters and is the
+        # single most important fact in the file. Dropping it meant
+        # answers could not quote the deadline they were asked for.
+        if len(text) < 20:
             return
         for chunk in _split_long_paragraph(text):
             passages.append({
@@ -238,7 +254,7 @@ class Retriever:
                                p.get("scholarship_id") or "",
                                p["file"].replace(".md", "").replace("-", " ")])
             passage_terms = set(_TOKEN.findall(tagged.lower()))
-            if len(query_terms & passage_terms) < needed:
+            if len((query_terms - GENERIC_TERMS) & passage_terms) < needed:
                 continue
             p = dict(p)
             p["score"] = round(float(scores[i]), 3)

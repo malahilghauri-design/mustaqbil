@@ -21,7 +21,10 @@ def _top_sentences(passages, limit=4):
     for p in passages:
         for s in _SENTENCE_END.split(p["text"]):
             s = s.strip()
-            if len(s) < 40 or s in seen:
+            # 25 characters, not 40: a deadline line such as
+            # "Deadline: 16 December 2026, 17:00 PKT" is 38 characters
+            # and is exactly the fact a student asked for.
+            if len(s) < 25 or s in seen:
                 continue
             seen.add(s)
             sentences.append((s, p))
@@ -31,7 +34,18 @@ def _top_sentences(passages, limit=4):
 
 
 def extractive_explanation(passages):
-    """Compose an explanation from the retrieved passages only."""
+    """Compose an explanation from the retrieved passages only.
+
+    Sentences from the best matching scholarship come first, so an
+    answer about one programme does not start with a sentence about
+    a different one. Every sentence still carries its source file.
+    """
+    if passages:
+        top_sid = passages[0].get("scholarship_id")
+        passages = ([p for p in passages
+                     if p.get("scholarship_id") == top_sid]
+                    + [p for p in passages
+                       if p.get("scholarship_id") != top_sid])
     picked = _top_sentences(passages, limit=4)
     if not picked:
         return None
