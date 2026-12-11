@@ -1,10 +1,11 @@
 """Tests for the Mustaqbil scholarship database itself.
 
 Every entry must carry the fields the app shows, a source note saying
-where the fact was verified, and a valid official link. Two entries
-(DAAD RISE and Stipendium Hungaricum) have no link in the research
-files, and the app says so on their detail page instead of inventing
-one; those two are the only allowed exceptions.
+where the fact was verified, and a valid official link. Until 10 Dec
+2026 two entries (DAAD RISE and Stipendium Hungaricum) had no link in
+the research files; both links were verified from the official pages
+on 10 Dec 2026, so there are no exceptions left: every entry must
+have a valid official link.
 """
 
 import os
@@ -21,9 +22,10 @@ REQUIRED_FIELDS = ("id", "name", "organizer", "country", "type",
                    "degree_levels", "field_tags", "eligibility",
                    "requirements", "note", "source", "link")
 
-# Entries whose research files gave no official link. The detail page
-# says so honestly instead of linking somewhere invented.
-NO_LINK_ALLOWED = {"daad-rise", "stipendium"}
+# No entry is allowed to lack an official link: the two former gaps
+# (DAAD RISE and Stipendium Hungaricum) were closed on 10 Dec 2026
+# with links verified from the official pages.
+NO_LINK_ALLOWED = set()
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL_RE = re.compile(r"^https?://\S+$")
