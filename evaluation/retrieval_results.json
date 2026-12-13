@@ -1,11 +1,11 @@
 {
   "metric": "precision@3",
-  "hits": 15,
+  "hits": 16,
   "total": 16,
-  "precision": 0.94,
+  "precision": 1.0,
   "negative_total": 8,
-  "negative_abstained": 7,
-  "abstention_rate": 0.88,
+  "negative_abstained": 8,
+  "abstention_rate": 1.0,
   "results": [
     {
       "query": "What is the deadline for the ETH Zurich summer research fellowship?",
@@ -15,17 +15,17 @@
       "retrieved": [
         "eth-ssrf",
         "eth-ssrf",
-        "esop"
+        "eth-ssrf"
       ],
       "scores": [
-        0.659,
-        0.621,
-        0.347
+        0.661,
+        0.623,
+        0.415
       ],
       "sources": [
         "eth-ssrf.md",
         "scholarships-overview.md",
-        "esop.md"
+        "eth-ssrf.md"
       ],
       "hit": true
     },
@@ -40,9 +40,9 @@
         "krafton"
       ],
       "scores": [
-        0.651,
-        0.651,
-        0.347
+        0.642,
+        0.642,
+        0.392
       ],
       "sources": [
         "krafton-ai-fellowship.md",
@@ -62,9 +62,9 @@
         "kaust"
       ],
       "scores": [
-        0.403,
-        0.403,
-        0.201
+        0.404,
+        0.404,
+        0.203
       ],
       "sources": [
         "kaust-vsrp.md",
@@ -84,8 +84,8 @@
         "cern-summer"
       ],
       "scores": [
-        0.555,
-        0.555,
+        0.556,
+        0.556,
         0.542
       ],
       "sources": [
@@ -106,9 +106,9 @@
         "hec-usep"
       ],
       "scores": [
-        0.664,
-        0.664,
-        0.355
+        0.665,
+        0.665,
+        0.541
       ],
       "sources": [
         "hec-usep.md",
@@ -128,9 +128,9 @@
         "mozilla"
       ],
       "scores": [
-        0.449,
-        0.449,
-        0.328
+        0.455,
+        0.455,
+        0.338
       ],
       "sources": [
         "mozilla-fellowship.md",
@@ -150,9 +150,9 @@
         "wells-mountain"
       ],
       "scores": [
-        0.412,
-        0.412,
-        0.389
+        0.413,
+        0.413,
+        0.39
       ],
       "sources": [
         "scholarships-overview.md",
@@ -194,9 +194,9 @@
         "riken"
       ],
       "scores": [
-        0.599,
-        0.599,
-        0.419
+        0.598,
+        0.598,
+        0.526
       ],
       "sources": [
         "riken-cbs-summer-program.md",
@@ -216,9 +216,9 @@
         "caltech-surf"
       ],
       "scores": [
-        0.594,
-        0.594,
-        0.163
+        0.593,
+        0.593,
+        0.158
       ],
       "sources": [
         "caltech-surf.md",
@@ -238,9 +238,9 @@
         "cern-summer"
       ],
       "scores": [
-        0.278,
-        0.26,
-        0.26
+        0.271,
+        0.259,
+        0.259
       ],
       "sources": [
         "eth-ssrf.md",
@@ -255,21 +255,21 @@
         "cern-openlab"
       ],
       "retrieved": [
-        "cern-summer",
-        "cern-summer",
+        "cern-openlab",
+        "cern-openlab",
         "cern-summer"
       ],
       "scores": [
-        0.233,
-        0.233,
-        0.202
+        0.308,
+        0.308,
+        0.205
       ],
       "sources": [
-        "cern-summer-student.md",
+        "cern-openlab.md",
         "scholarships-overview.md",
         "cern-summer-student.md"
       ],
-      "hit": false
+      "hit": true
     },
     {
       "query": "What GPA do I need for the Saudi research internship?",
@@ -304,9 +304,9 @@
         "hec-usep"
       ],
       "scores": [
-        0.323,
-        0.323,
-        0.161
+        0.318,
+        0.318,
+        0.249
       ],
       "sources": [
         "hec-usep.md",
@@ -326,9 +326,9 @@
         "susi"
       ],
       "scores": [
-        0.357,
-        0.357,
-        0.237
+        0.358,
+        0.358,
+        0.238
       ],
       "sources": [
         "scholarships-overview.md",
@@ -344,18 +344,15 @@
       ],
       "retrieved": [
         "oecd",
-        "oecd",
         "oecd"
       ],
       "scores": [
-        0.368,
-        0.368,
-        0.341
+        0.37,
+        0.37
       ],
       "sources": [
         "oecd-internship.md",
-        "scholarships-overview.md",
-        "oecd-internship.md"
+        "scholarships-overview.md"
       ],
       "hit": true
     }
@@ -412,16 +409,10 @@
     {
       "query": "What is the age limit for the Erasmus Mundus programme?",
       "expected": "abstain",
-      "retrieved": [
-        "lfx-mentorship"
-      ],
-      "scores": [
-        0.169
-      ],
-      "sources": [
-        "lfx-mentorship.md"
-      ],
-      "abstained": false
+      "retrieved": [],
+      "scores": [],
+      "sources": [],
+      "abstained": true
     },
     {
       "query": "What documents do I need for the Gates Cambridge scholarship?",

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Mustaqbil: an AI scholarship guide for Pakistani students"
+abstract: "Scholarship matching and retrieval over 28 programmes and 390 passages, with a measured retrieval comparison and abstention test."
+authors:
+  - family-names: Ghauri
+    given-names: Malahil
+    affiliation: "The Islamia University of Bahawalpur"
+date-released: 2026-12-12
+license: MIT

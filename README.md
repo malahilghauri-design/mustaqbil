@@ -12,6 +12,29 @@ Built by Malahil Ghauri, BS Artificial Intelligence, The Islamia
 University of Bahawalpur, Pakistan, for the Devpost "Build Your First
 AI App" hackathon.
 
+## Headline comparison
+
+Question: does the shipped retriever beat simpler retrieval on the
+same queries, and does it refuse questions the documents cannot
+answer? Measured 12 December 2026 with
+`python scripts/run_comparison.py` on 16 answerable queries plus 8
+negative queries over 390 passages from 28 scholarships. Full data:
+`evaluation/comparison.json`. Figure: `figures/comparison.png`.
+
+| Condition | Precision at 3, 16 queries | Abstention, 8 negative queries | Combined accuracy, 24 queries |
+| --- | --- | --- | --- |
+| B0 keyword overlap | 16/16 = 1.000 | 0/8 = 0.000 | 16/24 = 0.667 |
+| B1 TF-IDF unigrams, no guardrails | 16/16 = 1.000 | 0/8 = 0.000 | 16/24 = 0.667 |
+| P1 shipped TF-IDF with guardrails | 16/16 = 1.000 | 8/8 = 1.000 | 24/24 = 1.000 |
+
+Honest reading: all three methods find the right scholarship on
+these 16 queries. The guardrails earn their place on refusal, not on
+ranking. Ranking quality is measured separately on 10 authored
+profiles: top 1 correct 5/10, expected scholarship in top 3 for
+7/10 (`evaluation/ranking_results.json`). That weaker ranking result
+is part of the headline, not hidden. Claims and evidence:
+`docs/CLAIMS_LEDGER.md`. Reproduction steps: `REPRODUCIBILITY.md`.
+
 ## Features
 
 1. **Guided chat.** Four questions: degree level, field, CGPA and

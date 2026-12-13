@@ -1,0 +1,43 @@
+{
+  "passages": 390,
+  "answerable_queries": 16,
+  "negative_queries": 8,
+  "conditions": [
+    {
+      "condition": "B0 keyword overlap",
+      "hits": 16,
+      "answerable": 16,
+      "precision_at_3": 1.0,
+      "abstained": 0,
+      "negative": 8,
+      "abstention_rate": 0.0,
+      "combined_correct": 16,
+      "combined_total": 24,
+      "combined_accuracy": 0.6667
+    },
+    {
+      "condition": "B1 TF-IDF unigrams, no guardrails",
+      "hits": 16,
+      "answerable": 16,
+      "precision_at_3": 1.0,
+      "abstained": 0,
+      "negative": 8,
+      "abstention_rate": 0.0,
+      "combined_correct": 16,
+      "combined_total": 24,
+      "combined_accuracy": 0.6667
+    },
+    {
+      "condition": "P1 shipped TF-IDF with guardrails",
+      "hits": 16,
+      "answerable": 16,
+      "precision_at_3": 1.0,
+      "abstained": 8,
+      "negative": 8,
+      "abstention_rate": 1.0,
+      "combined_correct": 24,
+      "combined_total": 24,
+      "combined_accuracy": 1.0
+    }
+  ]
+}

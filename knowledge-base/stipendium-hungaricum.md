@@ -13,3 +13,5 @@ Requirements: Application on the Hungarian portal and on HEC.
 Documents needed: Application on the Hungarian portal; Application on HEC.
 
 The official Tempus call for 2027/28 is not yet open and no deadline has been published.
+
+Official site: https://stipendiumhungaricum.hu/ (checked 10 Dec 2026: 2026/27 closed, 2027/28 call not yet published).

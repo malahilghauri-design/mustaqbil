@@ -1,6 +1,6 @@
 # CERN openlab Summer Student Programme 2027
 
-CERN openlab Summer Student Programme 2027 is a summer research programme in Switzerland, run by CERN openlab, Geneva. Applications are open.
+CERN openlab Summer Student Programme 2027 is a computing summer research programme in Switzerland, run by CERN openlab, Geneva. Applications are open.
 
 Deadline: 21 January 2027, 23:59 Geneva time (03:59 PKT on 22 January)
 

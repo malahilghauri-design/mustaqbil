@@ -20,7 +20,7 @@ Two months of research, 2 July to 27 August 2027, in person in Zurich. Choose on
 
 ## CERN openlab Summer Student Programme 2027
 
-CERN openlab Summer Student Programme 2027 is a summer research programme in Switzerland, run by CERN openlab, Geneva. Applications are open.
+CERN openlab Summer Student Programme 2027 is a computing summer research programme in Switzerland, run by CERN openlab, Geneva. Applications are open.
 
 Deadline: 21 January 2027, 23:59 Geneva time (03:59 PKT on 22 January)
 
@@ -348,11 +348,11 @@ Nine week research internship, 7 June to 7 August 2027.
 
 DAAD RISE Germany 2027 is a summer research internship in Germany, run by DAAD, Germany. This programme is closed for 2027.
 
-Deadline: 30 November 2026 (closed)
+Deadline: 2 December 2026, 11:59 AM CET (closed; extended from 30 November)
 
 Eligibility: Only for undergraduate students enrolled at universities in the USA, Canada, the UK or Ireland. Students enrolled in Pakistan are not eligible.
 
-Funding: Not stated in the research files
+Funding: EUR 992 per month, plus health, accident and liability insurance and travel lump sums
 
 Requirements: Application through the DAAD RISE portal.
 
@@ -380,7 +380,7 @@ Two tracks open to Pakistan: a 1-year research fellowship for doctoral candidate
 
 ETH Zurich Excellence Scholarship and Opportunity Programme (ESOP) is a master scholarship in Switzerland, run by ETH Zurich. This programme is closed for 2027.
 
-Deadline: 30 November 2026 (closed)
+Deadline: 2 December 2026, 11:59 AM CET (closed; extended from 30 November)
 
 Eligibility: For students entering an ETH Master programme with a Bachelor result in the top 10 percent (grade A).
 
@@ -407,3 +407,5 @@ Requirements: Application on the Hungarian portal and on HEC.
 Documents needed: Application on the Hungarian portal; Application on HEC.
 
 The official Tempus call for 2027/28 is not yet open and no deadline has been published.
+
+Official site: https://stipendiumhungaricum.hu/ (checked 10 Dec 2026: 2026/27 closed, 2027/28 call not yet published).
