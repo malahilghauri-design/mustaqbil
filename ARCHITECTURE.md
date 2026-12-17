@@ -199,3 +199,6 @@ reported in the README.
   facts, so a weak model cannot invent a deadline. The extractive
   fallback is often the more reliable answer.
 - The app does not apply for anyone and does not store profiles.
+
+## Documentation pass 17 Dec 2026
+Mustaqbil scholarship guide, 28 scholarships, 390 passages, precision@3 16/16, abstention 8/8. National Idea Bank submitted 8 Dec 2026, in review.
